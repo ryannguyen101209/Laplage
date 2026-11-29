@@ -52,7 +52,7 @@ const totalOf = (list) => list.reduce((n, o) => n + (Number(o.total) || 0), 0);
 
 /* ---------- sound ---------- */
 let AC = null, soundOn = false;
-const ching = new Audio('assets/sound/cha-ching.mp3'); ching.preload = 'auto';
+const ching = new Audio('assets/sound/cha-ching.mp3?v=2'); ching.preload = 'auto';
 const updSnd = () => { $('snd').textContent = soundOn ? '🔊 Sound on' : '🔇 Tap for sound'; };
 function enableSound() {
   soundOn = true; updSnd();
