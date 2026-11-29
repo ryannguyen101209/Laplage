@@ -48,6 +48,9 @@ const startOfRange = () => {
   return 0;
 };
 const inRange = () => { const from = startOfRange(); return [...orders.values()].filter((o) => live(o) && tsOf(o) >= from).sort((a, b) => tsOf(b) - tsOf(a)); };
+// revenue only counts money actually received: paid orders, dated by when they were paid
+const paidTs = (o) => (o.paidAt && o.paidAt.seconds ? o.paidAt.seconds * 1000 : tsOf(o));
+const paidInRange = () => { const from = startOfRange(); return [...orders.values()].filter((o) => live(o) && o.paid === true && paidTs(o) >= from).sort((a, b) => paidTs(b) - paidTs(a)); };
 const totalOf = (list) => list.reduce((n, o) => n + (Number(o.total) || 0), 0);
 
 /* ---------- sound ---------- */
@@ -140,11 +143,11 @@ const strike = ([lon, lat], delay = 0) => {
 const SP = $('spark'), spc = SP.getContext('2d');
 function drawSpark(list) {
   const w = SP.clientWidth, h = SP.clientHeight; SP.width = w * DPR; SP.height = h * DPR; spc.setTransform(DPR, 0, 0, DPR, 0, 0);
-  const pts = [...list].sort((a, b) => tsOf(a) - tsOf(b));
+  const pts = [...list].sort((a, b) => paidTs(a) - paidTs(b));
   if (pts.length < 1) return;
-  const from = startOfRange() || tsOf(pts[0]), to = Date.now(), span = Math.max(1, to - from);
+  const from = startOfRange() || paidTs(pts[0]), to = Date.now(), span = Math.max(1, to - from);
   let run = 0; const xy = [[0, h - 2]];
-  pts.forEach((o) => { run += Number(o.total) || 0; xy.push([((tsOf(o) - from) / span) * w, run]); });
+  pts.forEach((o) => { run += Number(o.total) || 0; xy.push([((paidTs(o) - from) / span) * w, run]); });
   xy.push([w, run]);
   const max = run || 1;
   spc.beginPath();
@@ -165,18 +168,20 @@ const itemsText = (o) => (o.items || []).map((it) => `${Number(it.quantity) > 1 
 
 function render() {
   const list = inRange();
-  target = totalOf(list);
-  const paid = list.filter((o) => o.paid === true);
-  $('revLabel').textContent = { today: 'Revenue, LA PLAGE today', week: 'Revenue, last 7 days', all: 'Revenue, all time' }[range];
+  const paid = paidInRange();
+  const unpaid = list.filter((o) => o.paid !== true);
+  target = totalOf(paid);
+  $('revLabel').textContent = { today: 'Paid revenue, today', week: 'Paid revenue, last 7 days', all: 'Paid revenue, all time' }[range];
   $('orders').textContent = num(list.length);
   $('pill').textContent = `${num(list.length)} ${range === 'today' ? 'today' : range === 'week' ? 'this week' : 'in total'}`;
-  $('pieces').textContent = num(list.reduce((n, o) => n + (o.items || []).reduce((m, it) => m + (Number(it.quantity) || 0), 0), 0));
-  $('paid').textContent = fmtVND(totalOf(paid));
-  $('unpaid').textContent = fmtVND(target - totalOf(paid));
-  $('aov').textContent = fmtVND(list.length ? target / list.length : 0);
+  $('pieces').textContent = num(paid.reduce((n, o) => n + (o.items || []).reduce((m, it) => m + (Number(it.quantity) || 0), 0), 0));
+  $('paid').textContent = num(paid.length);
+  $('unpaid').textContent = fmtVND(totalOf(unpaid));
+  $('unpaidN').textContent = `${num(unpaid.length)} ${unpaid.length === 1 ? 'order' : 'orders'} waiting`;
+  $('aov').textContent = fmtVND(paid.length ? target / paid.length : 0);
   document.querySelectorAll('[data-range]').forEach((b) => b.setAttribute('aria-selected', String(b.dataset.range === range)));
   dots.length = 0; list.forEach((o) => { if (!o._xy) o._xy = coordsOf(o); dots.push(o._xy); });
-  drawSpark(list);
+  drawSpark(paid);
   const feed = $('feed');
   feed.innerHTML = list.length ? list.slice(0, 14).map((o) => `
     <li class="${fresh.has(o.id) ? 'new' : ''}" data-t="${tsOf(o)}">
@@ -203,22 +208,26 @@ function start() {
   }));
   onSnapshot(collection(db, 'orders'), (snap) => {
     const before = target;
-    const added = [];
+    const added = [], nowPaid = [];
     snap.docChanges().forEach((ch) => {
       const o = { id: ch.doc.id, ...ch.doc.data() };
       if (ch.type === 'removed') { orders.delete(o.id); return; }
       const old = orders.get(o.id); if (old && old._xy) o._xy = old._xy;
       orders.set(o.id, o);
       if (ch.type === 'added' && !firstSnap) added.push(o);
+      if (!firstSnap && o.paid === true && live(o) && (ch.type === 'added' || (old && old.paid !== true))) nowPaid.push(o);
     });
     added.forEach((o) => { fresh.add(o.id); setTimeout(() => { fresh.delete(o.id); render(); }, 15000); });
     render();
     if (firstSnap) { shown = target; firstSnap = false; return; }
-    added.filter(live).forEach((o, i) => {
+    added.filter(live).forEach((o, i) => { o._xy = o._xy || coordsOf(o); strike(o._xy, i * 400); });
+    // the cha-ching is for money in: a paid order arriving, or an order being marked paid
+    nowPaid.forEach((o, i) => {
       o._xy = o._xy || coordsOf(o);
-      strike(o._xy, i * 400);
+      if (!added.includes(o)) { fresh.add(o.id); setTimeout(() => { fresh.delete(o.id); render(); }, 15000); strike(o._xy, i * 400); }
       setTimeout(() => chaChing(false), 850 + i * 400);
     });
+    if (nowPaid.length) render();
     const crossed = MILESTONES.filter((m) => before < m && target >= m).pop();
     if (crossed) setTimeout(() => milestone(crossed), 1300);
   }, () => say('Could not read the orders. Make sure you are signed in with your admin Gmail, then <a href="admin.html">open the admin panel</a> and come back.'));

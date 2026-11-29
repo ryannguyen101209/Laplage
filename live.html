@@ -35,14 +35,14 @@
 
       <div class="grid">
         <div class="card"><div class="k">Orders</div><div class="v" id="orders">0</div></div>
-        <div class="card"><div class="k">Pieces sold</div><div class="v" id="pieces">0</div></div>
-        <div class="card"><div class="k">Collected</div><div class="v" id="paid">0 ₫</div><div class="s">marked as paid</div></div>
-        <div class="card"><div class="k">Not yet paid</div><div class="v" id="unpaid">0 ₫</div></div>
+        <div class="card"><div class="k">Paid orders</div><div class="v" id="paid">0</div></div>
+        <div class="card"><div class="k">Not yet paid</div><div class="v" id="unpaid">0 ₫</div><div class="s" id="unpaidN">not counted in revenue</div></div>
+        <div class="card"><div class="k">Pieces sold (paid)</div><div class="v" id="pieces">0</div></div>
         <div class="card wide">
-          <div class="row"><div class="k">Avg. order</div><div class="v sm" id="aov">0 ₫</div></div>
+          <div class="row"><div class="k">Avg. paid order</div><div class="v sm" id="aov">0 ₫</div></div>
         </div>
         <div class="card wide">
-          <div class="k" id="trend">Revenue over time</div>
+          <div class="k" id="trend">Paid revenue over time</div>
           <canvas id="spark"></canvas>
         </div>
       </div>
@@ -61,6 +61,6 @@
   <div class="hint">S: sound · M: replay milestone · F: fullscreen</div>
 
   <script src="firebase-config.js?v=64"></script>
-  <script type="module" src="portal/live.js?v=2"></script>
+  <script type="module" src="portal/live.js?v=3"></script>
 </body>
 </html>
