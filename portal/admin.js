@@ -1,8 +1,8 @@
 /* LA PLAGE · admin panel. The page only checks the admin list to decide what to show;
    the real protection is firestore.rules, which refuses every admin read and write to anyone else. */
 import {
-  isConfigured, auth, db, STATUSES, STATUS_LABEL, PAYMENTS, esc, fmtVND, fmtDate, fmtAddress, authMessage, isAdminUser, loadProducts,
-  onAuthStateChanged, signOut, doc, updateDoc, deleteDoc, collection, getDocs, serverTimestamp,
+  isConfigured, auth, db, STATUSES, STATUS_LABEL, PAYMENTS, esc, fmtVND, fmtDate, fmtAddress, authMessage, isAdminUser, loadProducts, bundleDiscount,
+  onAuthStateChanged, signOut, doc, updateDoc, deleteDoc, addDoc, collection, getDocs, serverTimestamp,
 } from './firebase.js';
 import { unsubscribeLink } from './mailing.js';
 import { orderCode, transferNote } from './pay.js';
@@ -15,7 +15,7 @@ const state = (html) => { root.innerHTML = `<div class="pf-card pf-card--narrow"
 
 let users = [], orders = [], subs = [], products = [], tab = 'overview';
 const hashTab = location.hash.replace('#', '');
-if (['overview', 'accounts', 'orders', 'mailing', 'messages'].includes(hashTab)) tab = hashTab;
+if (['overview', 'live', 'accounts', 'orders', 'mailing', 'messages'].includes(hashTab)) tab = hashTab;
 const view = { q: '', sort: 'newest', status: 'all', oq: '' };
 
 if (!isConfigured) {
@@ -79,6 +79,7 @@ function shell(user) {
     </div>
     <div class="pf-tabs" role="tablist">
       <button type="button" role="tab" class="pf-tab" data-tab="overview">Tide report</button>
+      <button type="button" role="tab" class="pf-tab" data-tab="live"><span class="pf-live-dot"></span>Live</button>
       <button type="button" role="tab" class="pf-tab" data-tab="accounts">Accounts <span data-count-accounts></span></button>
       <button type="button" role="tab" class="pf-tab" data-tab="orders">Orders <span data-count-orders></span></button>
       <button type="button" role="tab" class="pf-tab" data-tab="mailing">Mailing list <span data-count-subs></span></button>
@@ -106,6 +107,7 @@ function draw() {
   const dot = root.querySelector('[data-count-msgs]'); dot.textContent = unreadCount() ? String(unreadCount()) : ''; dot.hidden = !unreadCount();
   const panel = root.querySelector('[data-panel]');
   if (tab === 'overview') drawOverview(panel);
+  else if (tab === 'live') drawLive(panel);
   else if (tab === 'accounts') drawAccounts(panel);
   else if (tab === 'mailing') drawMailing(panel);
   else if (tab === 'messages') drawMessages(panel);
@@ -200,6 +202,16 @@ function drawOverview(panel) {
   panel.querySelectorAll('[data-goto]').forEach((b) => b.addEventListener('click', () => { tab = 'orders'; history.replaceState(null, '', '#orders'); draw(); }));
 }
 
+/* ---------------- Live: the sales screen (live.html) inside the panel ---------------- */
+function drawLive(panel) {
+  panel.innerHTML = `
+    <div class="pf-toolbar">
+      <p class="pf-lead pf-grow">Real orders as they come in, with the cha-ching. Click inside the screen once to turn the sound on.</p>
+      <a class="btn-outline pf-export" href="live.html" target="_blank" rel="noopener">Open full screen</a>
+    </div>
+    <div class="adm-live"><iframe src="live.html" title="LA PLAGE live sales screen" allow="autoplay; fullscreen"></iframe></div>`;
+}
+
 /* ---------------- Accounts ---------------- */
 function drawAccounts(panel) {
   panel.innerHTML = `
@@ -282,7 +294,7 @@ const orderTable = (rows) => `
     <tbody>${rows.map((o) => `
       <tr>
         <td data-label="Order"><strong>${esc(orderCode(o.id))}</strong><small>${esc(fmtDate(o.createdAt))}</small></td>
-        <td data-label="Customer"><strong>${esc(o.customerName)}</strong><small>${esc(o.phone)}</small><small>${esc(o.gmail || '')}</small></td>
+        <td data-label="Customer"><strong>${esc(o.customerName)}</strong>${o.manual ? '<span class="pf-badge">Added by hand</span>' : ''}<small>${esc(o.phone)}</small><small>${esc(o.gmail || '')}</small></td>
         <td data-label="Ship to">${esc(fmtAddress(o.address))}${o.note ? `<small>Note: ${esc(o.note)}</small>` : ''}</td>
         <td data-label="Pieces">${(o.items || []).map((it) => `${esc(it.title)}${it.color ? ` · ${esc(it.color)}` : ''} · <b>size ${esc(it.size)}</b> × ${esc(it.quantity)}`).join('<br>')}</td>
         <td data-label="Total"><strong>${esc(fmtVND(o.total))}</strong>${o.discount ? `<small>incl. −${esc(fmtVND(o.discount))} two-piece price</small>` : ''}<span class="pf-pay-badge">${esc(PAYMENTS[o.payment] || 'Payment ?')}</span><small>Note to look for: ${esc(transferNote(o.id, o.customerName))}</small>
@@ -298,15 +310,18 @@ function drawOrders(panel) {
   panel.innerHTML = `
     <div class="pf-toolbar">
       <label class="pf-field pf-field--grow"><span>Search</span><input type="search" data-oq placeholder="Customer, phone, address or order code" value="${esc(view.oq)}"></label>
+      <button type="button" class="btn-outline pf-export" data-manual>+ Add order manually</button>
       <button type="button" class="btn-outline pf-export" data-test-mail>Send test email to me</button>
       <button type="button" class="btn-outline pf-export" data-export>Export CSV</button>
     </div>
     <p class="pf-hint" role="status" data-mail-msg></p>
+    <div data-manual-form></div>
     <div data-body></div>`;
   const body = panel.querySelector('[data-body]');
   const mailMsg = panel.querySelector('[data-mail-msg]');
   // after a status change: email the customer and say so
   const tellCustomer = async (o, paid = false) => {
+    if (!o.gmail) { mailMsg.textContent = 'Saved. No email sent: this order was added by hand and has no customer email.'; return; }
     mailMsg.textContent = `Emailing ${o.customerName || 'the customer'}…`;
     const r = paid ? await sendPaidEmail({ orderId: o.id }) : await sendStatusEmail({ orderId: o.id });
     mailMsg.textContent = r.ok ? `Email sent to ${o.gmail}.` : `The status was saved, but the email to ${o.gmail || 'the customer'} was NOT sent. Reason: ${r.reason}`;
@@ -345,6 +360,7 @@ function drawOrders(panel) {
     body.querySelectorAll('[data-q]').forEach((a) => a.addEventListener('click', (e) => { e.preventDefault(); openThread(a.dataset.q); tab = 'messages'; history.replaceState(null, '', '#messages'); draw(); }));
   };
   panel.querySelector('[data-oq]').addEventListener('input', (e) => { view.oq = e.target.value; paint(); });
+  panel.querySelector('[data-manual]').addEventListener('click', () => openManualOrder(panel.querySelector('[data-manual-form]'), (o) => { orders.push(o); draw(); }));
   panel.querySelector('[data-export]').addEventListener('click', exportCSV);
   body.addEventListener('click', async (e) => {
     const btn = e.target.closest('[data-paid]'); if (!btn) return;
@@ -370,6 +386,117 @@ function drawOrders(panel) {
   paint();
   // the Messages snapshot also changes "questions to answer": repaint when it does
   panel._repaint = paint;
+}
+
+/* ---------------- Manual order: an admin records a sale made outside the site (in person, Instagram, Zalo) ---------------- */
+const CITIES = ['Ho Chi Minh City', 'Hanoi', 'Hue'];
+const shipFor = (city) => (city === 'Ho Chi Minh City' ? 0 : 50000);
+function openManualOrder(box, onSaved) {
+  const shop = products.filter((p) => !p.hidden);
+  if (!shop.length) { box.innerHTML = '<p class="pf-state">Could not load the products. Refresh and try again.</p>'; return; }
+  const colorsOf = (id) => ((shop.find((p) => p.id === id) || {}).colors || []);
+  const sizesOf = (id) => ((shop.find((p) => p.id === id) || {}).sizes || ['S', 'M', 'L', 'XL']);
+  let lines = [{ productId: shop[0].id, color: (colorsOf(shop[0].id)[0] || {}).name || '', size: sizesOf(shop[0].id).includes('M') ? 'M' : sizesOf(shop[0].id)[0], qty: 1 }];
+  let paid = true, shipTouched = false;
+
+  const lineRow = (l, i) => `
+    <div class="mo-line" data-line="${i}">
+      <label class="pf-field pf-field--grow"><span>Product</span><select name="product">${shop.map((p) => `<option value="${esc(p.id)}"${p.id === l.productId ? ' selected' : ''}>${esc(p.title)} · ${esc(fmtVND(p.price))}</option>`).join('')}</select></label>
+      ${colorsOf(l.productId).length > 1 ? `<label class="pf-field"><span>Colour</span><select name="color">${colorsOf(l.productId).map((c) => `<option${c.name === l.color ? ' selected' : ''}>${esc(c.name)}</option>`).join('')}</select></label>` : ''}
+      <label class="pf-field"><span>Size</span><select name="size">${sizesOf(l.productId).map((sz) => `<option${sz === l.size ? ' selected' : ''}>${esc(sz)}</option>`).join('')}</select></label>
+      <label class="pf-field mo-qty"><span>Qty</span><input type="number" name="qty" min="1" max="20" value="${l.qty}"></label>
+      ${lines.length > 1 ? `<button type="button" class="ui-btn link pf-danger" data-remove="${i}" aria-label="Remove this piece">Remove</button>` : ''}
+    </div>`;
+
+  box.innerHTML = `
+    <form class="adm-card mo" novalidate>
+      <h2 class="adm-h">Add an order manually <span>for sales made in person, on Instagram or Zalo</span></h2>
+      <div class="mo-grid">
+        <label class="pf-field"><span>Customer name</span><input name="name" required maxlength="80" placeholder="e.g. Nguyễn Minh Anh"></label>
+        <label class="pf-field"><span>Phone (optional)</span><input name="phone" maxlength="20" inputmode="tel"></label>
+        <label class="pf-field"><span>City</span><select name="city">${CITIES.map((c) => `<option>${c}</option>`).join('')}<option value="">Other…</option></select></label>
+        <label class="pf-field" data-other hidden><span>Which city?</span><input name="cityOther" maxlength="60"></label>
+        <label class="pf-field pf-field--grow"><span>Address (optional)</span><input name="street" maxlength="120"></label>
+      </div>
+      <div data-lines></div>
+      <p><button type="button" class="ui-btn link" data-add-line>+ Add another piece</button></p>
+      <div class="mo-grid">
+        <fieldset class="mo-paid"><legend>Paid?</legend>
+          <label><input type="radio" name="paid" value="yes" checked> Paid</label>
+          <label><input type="radio" name="paid" value="no"> Not paid yet</label>
+        </fieldset>
+        <label class="pf-field"><span>Payment</span><select name="payment">${Object.entries(PAYMENTS).map(([k, v]) => `<option value="${k}"${k === 'cash' ? ' selected' : ''}>${esc(v)}</option>`).join('')}</select></label>
+        <label class="pf-field"><span>Shipping (₫)</span><input type="number" name="ship" min="0" step="1000" value="0"></label>
+        <label class="pf-field pf-field--grow"><span>Note (optional)</span><input name="note" maxlength="500"></label>
+      </div>
+      <p class="mo-sum" data-sum></p>
+      <p class="pf-hint" role="status" data-msg></p>
+      <p class="pf-actions"><button type="submit" class="btn-outline">Save order</button> <button type="button" class="ui-btn link" data-cancel>Cancel</button></p>
+    </form>`;
+  const form = box.querySelector('form');
+  const f = (n) => form.querySelector(`[name="${n}"]`);
+  const city = () => f('city').value || f('cityOther').value.trim();
+  const priced = () => lines.map((l) => { const p = shop.find((x) => x.id === l.productId); return { p, l }; }).filter((x) => x.p);
+  const totals = () => {
+    const sub = priced().reduce((n, { p, l }) => n + p.price * l.qty, 0);
+    const disc = bundleDiscount(priced().map(({ p, l }) => ({ productId: p.id, price: p.price, quantity: l.qty })));
+    const ship = Math.max(0, Math.round(Number(f('ship').value) || 0));
+    return { sub, disc, ship, total: sub - disc + ship };
+  };
+  const sum = () => {
+    const t = totals();
+    form.querySelector('[data-sum]').innerHTML = `Subtotal ${esc(fmtVND(t.sub))}${t.disc ? ` · two-piece price −${esc(fmtVND(t.disc))}` : ''} · shipping ${esc(fmtVND(t.ship))} · <b>Total ${esc(fmtVND(t.total))}</b> · ${paid ? 'marked <b>paid</b> (goes to In process)' : '<b>not paid</b> (Awaiting payment)'}`;
+  };
+  const drawLines = () => { form.querySelector('[data-lines]').innerHTML = lines.map(lineRow).join(''); sum(); };
+  const readLines = () => {
+    lines = [...form.querySelectorAll('[data-line]')].map((row) => {
+      const id = row.querySelector('[name="product"]').value;
+      const c = row.querySelector('[name="color"]'), sz = row.querySelector('[name="size"]').value;
+      return { productId: id, color: c ? c.value : ((colorsOf(id)[0] || {}).name || ''), size: sizesOf(id).includes(sz) ? sz : sizesOf(id)[0], qty: Math.min(20, Math.max(1, Math.round(Number(row.querySelector('[name="qty"]').value) || 1))) };
+    });
+  };
+  form.addEventListener('change', (e) => {
+    if (e.target.name === 'city') { form.querySelector('[data-other]').hidden = !!e.target.value; if (!shipTouched) f('ship').value = e.target.value ? shipFor(e.target.value) : 50000; }
+    if (e.target.name === 'paid') paid = e.target.value === 'yes';
+    if (e.target.name === 'ship') shipTouched = true;
+    if (e.target.closest('[data-line]')) { readLines(); if (e.target.name === 'product') drawLines(); }
+    sum();
+  });
+  form.addEventListener('input', (e) => { if (e.target.closest('[data-line]')) readLines(); sum(); });
+  form.addEventListener('click', (e) => {
+    if (e.target.closest('[data-add-line]')) { readLines(); lines.push({ ...lines[lines.length - 1], qty: 1 }); drawLines(); }
+    const rm = e.target.closest('[data-remove]'); if (rm) { readLines(); lines.splice(Number(rm.dataset.remove), 1); drawLines(); }
+    if (e.target.closest('[data-cancel]')) box.innerHTML = '';
+  });
+  form.addEventListener('submit', async (e) => {
+    e.preventDefault(); readLines();
+    const msg = form.querySelector('[data-msg]');
+    const name = f('name').value.trim();
+    if (!name) { msg.textContent = 'Please add the customer name.'; f('name').focus(); return; }
+    if (!city()) { msg.textContent = 'Please say which city.'; f('cityOther').focus(); return; }
+    const t = totals();
+    const items = priced().map(({ p, l }) => ({ productId: p.id, title: p.title, color: colorsOf(p.id).length > 1 ? l.color : '', size: l.size, quantity: l.qty, price: p.price, lineTotal: p.price * l.qty }));
+    const order = {
+      uid: 'manual', username: '', gmail: '', customerName: name, phone: f('phone').value.trim(),
+      address: { street: f('street').value.trim(), ward: '', district: '', city: city() },
+      note: f('note').value.trim(), items, subtotal: t.sub, discount: t.disc, shippingFee: t.ship, total: t.total,
+      payment: f('payment').value, status: paid ? 'in process' : 'awaiting payment', paid, paidAt: paid ? serverTimestamp() : null,
+      manual: true, createdBy: (auth.currentUser && auth.currentUser.email) || '', createdAt: serverTimestamp(),
+    };
+    const btn = form.querySelector('[type="submit"]'); btn.disabled = true; msg.textContent = 'Saving…';
+    try {
+      const ref = await addDoc(collection(db, 'orders'), order);
+      box.innerHTML = '';
+      const nowTs = { seconds: Date.now() / 1000, toDate: () => new Date() };
+      onSaved({ ...order, id: ref.id, createdAt: nowTs, paidAt: paid ? nowTs : null });
+    } catch (ex) {
+      msg.textContent = `Not saved. ${authMessage(ex)} If it says "not allowed", the new firestore.rules have not been published yet.`;
+      btn.disabled = false;
+    }
+  });
+  drawLines();
+  box.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  f('name').focus({ preventScroll: true });
 }
 
 function exportCSV() {

@@ -412,3 +412,22 @@ body.portal.portal--admin { background: #04192A; }
 .portal--admin .pf-google { background: transparent; color: var(--adm-ink); border-color: var(--adm-gold); }
 
 .pf-sum div[hidden] { display: none; }
+
+/* ---- Live tab: the sales screen inside the panel ---- */
+.pf-live-dot { display: inline-block; width: 7px; height: 7px; margin-right: 7px; border-radius: 50%; background: #5fd38d; box-shadow: 0 0 8px #5fd38d; vertical-align: 1px; animation: pf-live 1.6s infinite; }
+@keyframes pf-live { 50% { opacity: .35; } }
+.adm-live { position: relative; aspect-ratio: 16 / 9; border-radius: 22px; overflow: hidden; border: 1px solid var(--adm-line); background: #04121f; }
+.adm-live iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+@media (max-width: 900px) { .adm-live { aspect-ratio: auto; height: 80vh; } }
+
+/* ---- Manual order form ---- */
+.mo .adm-h { margin-bottom: 14px; }
+.mo-grid, .mo-line { display: flex; flex-wrap: wrap; gap: 12px 14px; align-items: flex-end; margin-bottom: 12px; }
+.mo-grid .pf-field, .mo-line .pf-field { min-width: 140px; }
+.mo-line .pf-field--grow, .mo-grid .pf-field--grow { flex: 1 1 240px; }
+.mo-qty input { width: 80px; }
+.mo-paid { border: 0; padding: 0; display: flex; gap: 16px; align-items: center; }
+.mo-paid legend { font-size: 11px; letter-spacing: .14em; text-transform: uppercase; opacity: .7; margin-bottom: 6px; }
+.mo-paid label { display: inline-flex; gap: 6px; align-items: center; cursor: pointer; }
+.mo-sum { margin: 4px 0 6px; line-height: 1.6; }
+.mo [data-other][hidden] { display: none; }
