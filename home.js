@@ -52,6 +52,16 @@
   if (word) {
     word.innerHTML = [...word.textContent].map((ch, i) => `<span class="ch" style="--ci:${i}">${ch === ' ' ? '&nbsp;' : esc(ch)}</span>`).join('');
   }
+  // the footer wordmark fills the width exactly, whatever the font and screen
+  const fitWord = () => {
+    if (!word) return;
+    word.style.fontSize = '';
+    const room = word.clientWidth, used = word.scrollWidth;
+    if (room && used) word.style.fontSize = `${(parseFloat(getComputedStyle(word).fontSize) * room / used * 0.995).toFixed(2)}px`;
+  };
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(fitWord);
+  addEventListener('resize', fitWord);
+  fitWord();
   const sayText = $('[data-say-text]');
   if (sayText) splitWords(sayText, 'sw', false);
   const sayWords = sayText ? $$('.sw', sayText) : [];
