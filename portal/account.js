@@ -86,7 +86,7 @@ function render(user, profile, orders) {
       <h2 class="pf-h2">Your pre-orders</h2>
       ${orders.length ? orders.map(orderCard).join('') : `
         <p class="pf-state">No pre-order yet. Open any piece in the shop and choose <em>Pre-order</em>.</p>
-        <p><a class="link link--underlined" href="index.html#drop">Go to the shop</a></p>`}
+        <p><a class="link link--underlined" href="shop.html">Go to the shop</a></p>`}
     </div>
 
     <p class="pf-actions pf-actions--end"><button type="button" class="btn-outline" data-signout>Sign out</button></p>`;

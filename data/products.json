@@ -8,13 +8,13 @@
   "categories": [
     {
       "key": "maree",
-      "name": "Casual Shorts",
+      "name": "Marée",
       "kind": "Old money",
       "note": "Seersucker and soft stripes for long lunches and evenings by the sea."
     },
     {
       "key": "lagon",
-      "name": "Beach Shorts",
+      "name": "Shoreline",
       "kind": "Swim & sand",
       "note": "Quick-drying prints for the swim, the sand and the shallows."
     },
@@ -279,6 +279,7 @@
       "cutout": "assets/img/products/cutouts/shorts-maree-clean.webp?v=4"
     },
     {
+      "hidden": true,
       "id": "sable-short",
       "handle": "sable-short",
       "title": "Sable Short",
@@ -397,8 +398,7 @@
         "width": 1200,
         "height": 1500
       },
-      "available": false,
-      "hidden": true,
+      "available": true,
       "tags": [
         "tee",
         "drop-001"
