@@ -24,7 +24,7 @@
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,300;0,400;0,500;0,600;1,300&family=Lora:wght@400&display=swap">
   <link rel="stylesheet" href="styles.css?v=67">
   <link rel="stylesheet" href="portal/portal.css?v=56">
-  <link rel="stylesheet" href="home.css?v=3">
+  <link rel="stylesheet" href="home.css?v=4">
   <link rel="preload" as="image" href="assets/img/lookbook/look-01.webp">
   <script>document.documentElement.classList.replace('no-js','js')</script>
 </head>
@@ -51,7 +51,7 @@
       <nav class="hdr__nav" aria-label="Main">
         <div class="hdr__group">
           <button type="button" class="hdr__link" aria-expanded="false" aria-controls="mega" data-mega-open>Shop</button>
-          <a class="hdr__link" href="#shop" data-filter-link="all">Drop 001</a>
+          <a class="hdr__link" href="shop.html" data-filter-link="all">Drop 001</a>
         </div>
         <div class="hdr__group">
           <a class="hdr__link" href="colour-guide.html">Colour guide</a>
@@ -80,10 +80,10 @@
     <div class="mega" id="mega" data-mega hidden>
       <div class="mega__inner">
         <ul class="mega__big">
-          <li><a href="#shop" data-filter-link="all">Drop 001 <sup class="mega__sup">New</sup></a></li>
-          <li><a href="#shop" data-filter-link="lagon">Shoreline</a></li>
-          <li><a href="#shop" data-filter-link="maree">Marée</a></li>
-          <li><a href="#shop" data-filter-link="bundle">Two for 925.000 ₫ <span class="mega__tag">Offer</span></a></li>
+          <li><a href="shop.html" data-filter-link="all">Drop 001 <sup class="mega__sup">New</sup></a></li>
+          <li><a href="shop.html?line=lagon" data-filter-link="lagon">Shoreline</a></li>
+          <li><a href="shop.html?line=maree" data-filter-link="maree">Marée</a></li>
+          <li><a href="shop.html?line=bundle" data-filter-link="bundle">Two for 925.000 ₫ <span class="mega__tag">Offer</span></a></li>
         </ul>
         <div class="mega__col">
           <p class="mega__h">Pieces</p>
@@ -121,13 +121,13 @@
     <!-- Hero: three looks side by side, the line set big across them -->
     <section class="tri" id="top" aria-labelledby="hero-title" data-hero>
       <div class="tri__panels" data-hero-panels>
-        <a class="tri__panel" href="#product/lagon-short" aria-label="Lagon Short">
+        <a class="tri__panel" href="shop.html#product/lagon-short" aria-label="Lagon Short">
           <img src="assets/img/lookbook/look-01.webp" alt="Lagon Short in blue camo hibiscus resting on a sun lounger beside a bright blue pool" width="1200" height="1500" style="object-position:68% 50%" fetchpriority="high" decoding="async">
         </a>
-        <a class="tri__panel" href="#product/corail-patch-short" aria-label="Corail Short">
+        <a class="tri__panel" href="shop.html#product/corail-patch-short" aria-label="Corail Short">
           <img src="assets/img/lookbook/look-02.webp" alt="Corail Short in pink floral hung over a wooden rail at sunset with the sea behind" width="1200" height="1500" decoding="async">
         </a>
-        <a class="tri__panel" href="#product/palmier-short" aria-label="Palmier Short">
+        <a class="tri__panel" href="shop.html#product/palmier-short" aria-label="Palmier Short">
           <img src="assets/img/lookbook/look-03.webp" alt="Palmier Short in palm print laid on a surfboard on the sand beside two coconuts" width="1200" height="1500" style="object-position:30% 50%" decoding="async">
         </a>
       </div>
@@ -135,8 +135,8 @@
         <p class="eyebrow tri__eyebrow">Drop 001 · Summer · Made in Saigon</p>
         <h1 class="tri__title hero__title" id="hero-title" data-words="load">Dressed for golden&nbsp;hour.</h1>
         <div class="pills tri__pills">
-          <a class="pill" href="#shop" data-filter-link="all">Shop the drop</a>
-          <a class="pill" href="#shop" data-filter-link="bundle">Two for 925.000 ₫</a>
+          <a class="pill" href="shop.html" data-filter-link="all">Shop the drop</a>
+          <a class="pill" href="shop.html?line=bundle" data-filter-link="bundle">Two for 925.000 ₫</a>
           <a class="pill" href="#lookbook">Lookbook</a>
         </div>
       </div>
@@ -144,15 +144,15 @@
 
     <!-- Lines: four tiles, edge to edge -->
     <section class="tiles" aria-label="Shop by line">
-      <a class="tile" href="#shop" data-filter-link="lagon" data-rv style="--d:0ms">
+      <a class="tile" href="shop.html?line=lagon" data-filter-link="lagon" data-rv style="--d:0ms">
         <img src="assets/img/products/cutouts/shorts-lagon-patch.webp?v=4" alt="" width="1200" height="1500" loading="lazy" decoding="async">
         <span class="tile__label">Shoreline</span>
       </a>
-      <a class="tile" href="#shop" data-filter-link="maree" data-rv style="--d:70ms">
+      <a class="tile" href="shop.html?line=maree" data-filter-link="maree" data-rv style="--d:70ms">
         <img src="assets/img/products/cutouts/shorts-maree-clean.webp?v=4" alt="" width="1200" height="1500" loading="lazy" decoding="async">
         <span class="tile__label">Marée</span>
       </a>
-      <a class="tile" href="#shop" data-filter-link="bundle" data-rv style="--d:140ms">
+      <a class="tile" href="shop.html?line=bundle" data-filter-link="bundle" data-rv style="--d:140ms">
         <img src="assets/img/products/cutouts/shorts-corail-patch.webp?v=4" alt="" width="1200" height="1500" loading="lazy" decoding="async">
         <span class="tile__label">Two for 925.000 ₫</span>
       </a>
@@ -177,35 +177,10 @@
         <p class="eyebrow" data-rv>Drop 001 · Summer</p>
         <h2 class="banner__title" id="banner-title" data-words>Few pieces. Made well.</h2>
         <div class="pills" data-rv style="--d:160ms">
-          <a class="pill" href="#shop" data-filter-link="all">Shop now</a>
+          <a class="pill" href="shop.html" data-filter-link="all">Shop now</a>
           <a class="pill" href="#story">Our story</a>
         </div>
       </div>
-    </section>
-
-    <!-- The shop: the whole drop, like a collection page -->
-    <section class="shop" id="shop" aria-labelledby="shop-title">
-      <div class="shop__head">
-        <h2 class="shop__title" id="shop-title">Drop 001 <span class="shop__sep">|</span> <span data-shop-name>View all</span><sup data-shop-count></sup></h2>
-      </div>
-      <div class="shop__bar">
-        <div class="fchips" role="group" aria-label="Filter the drop">
-          <button type="button" class="fchip" data-filter="all" aria-pressed="true">All pieces</button>
-          <button type="button" class="fchip" data-filter="lagon" aria-pressed="false">Shoreline</button>
-          <button type="button" class="fchip" data-filter="maree" aria-pressed="false">Marée</button>
-          <button type="button" class="fchip" data-filter="bundle" aria-pressed="false">Two for 925.000 ₫</button>
-        </div>
-        <label class="shop__sort">
-          <span>Sort</span>
-          <select data-sort>
-            <option value="featured">Featured</option>
-            <option value="low">Price, low to high</option>
-            <option value="high">Price, high to low</option>
-          </select>
-        </label>
-      </div>
-      <p class="shop__offer" data-bundle-note hidden></p>
-      <ul class="grid" data-grid aria-live="polite"><li class="grid__state">Loading the drop…</li></ul>
     </section>
 
     <!-- Lookbook: pinned, the looks slide past as you scroll -->
@@ -218,15 +193,15 @@
             <p class="lb__hint" aria-hidden="true">Scroll <span>→</span></p>
           </div>
           <figure class="lb__card">
-            <a href="#product/lagon-short"><img src="assets/img/lookbook/look-01.webp" alt="Lagon Short in blue camo hibiscus resting on a sun lounger beside a bright blue pool" width="1200" height="1500" style="object-position:68% 50%" loading="lazy" decoding="async"></a>
+            <a href="shop.html#product/lagon-short"><img src="assets/img/lookbook/look-01.webp" alt="Lagon Short in blue camo hibiscus resting on a sun lounger beside a bright blue pool" width="1200" height="1500" style="object-position:68% 50%" loading="lazy" decoding="async"></a>
             <figcaption><span>Look 01</span> Lagon Short, Blue Camo Hibiscus</figcaption>
           </figure>
           <figure class="lb__card lb__card--low">
-            <a href="#product/corail-patch-short"><img src="assets/img/lookbook/look-02.webp" alt="Corail Short in pink floral hung over a wooden rail at sunset with the sea behind" width="1200" height="1500" loading="lazy" decoding="async"></a>
+            <a href="shop.html#product/corail-patch-short"><img src="assets/img/lookbook/look-02.webp" alt="Corail Short in pink floral hung over a wooden rail at sunset with the sea behind" width="1200" height="1500" loading="lazy" decoding="async"></a>
             <figcaption><span>Look 02</span> Corail Short, Pink Floral</figcaption>
           </figure>
           <figure class="lb__card">
-            <a href="#product/palmier-short"><img src="assets/img/lookbook/look-03.webp" alt="Palmier Short in palm print laid on a surfboard on the sand beside two coconuts" width="1200" height="1500" style="object-position:30% 50%" loading="lazy" decoding="async"></a>
+            <a href="shop.html#product/palmier-short"><img src="assets/img/lookbook/look-03.webp" alt="Palmier Short in palm print laid on a surfboard on the sand beside two coconuts" width="1200" height="1500" style="object-position:30% 50%" loading="lazy" decoding="async"></a>
             <figcaption><span>Look 03</span> Palmier Short, Palm Print</figcaption>
           </figure>
           <figure class="lb__card lb__card--low lb__card--print">
@@ -329,7 +304,7 @@
       <nav class="ft__col" aria-label="Shop">
         <p class="ft__h">Shop</p>
         <ul>
-          <li><a href="#shop" data-filter-link="all">Drop 001</a></li>
+          <li><a href="shop.html" data-filter-link="all">Drop 001</a></li>
           <li><a href="#lookbook">Lookbook</a></li>
           <li><a href="colour-guide.html">Colour guide</a></li>
           <li><a href="#access">Pre-order</a></li>
@@ -365,48 +340,7 @@
     <p class="ft__word" aria-hidden="true" data-word>LA PLAGE</p>
   </footer>
 
-  <!-- Product page: opens over the shop (#product/<handle>) -->
-  <div class="pdp" role="dialog" aria-modal="true" aria-labelledby="pdp-title" hidden data-pdp>
-    <div class="pdp__sheet" data-pdp-sheet tabindex="-1">
-      <div class="pdp__bar">
-        <nav class="pdp__crumbs" aria-label="Breadcrumb" data-pdp-crumbs></nav>
-        <button type="button" class="pdp__close" data-pdp-close>Close</button>
-      </div>
-      <div class="pdp__main">
-        <div class="pdp__thumbs" data-pdp-thumbs></div>
-        <div class="pdp__gallery" data-pdp-gallery></div>
-        <div class="pdp__info">
-          <div class="pdp__sticky">
-            <h2 class="pdp__title" id="pdp-title" data-pdp-title></h2>
-            <p class="pdp__price" data-pdp-price></p>
-            <p class="pdp__desc" data-pdp-desc></p>
-            <p class="pdp__label" data-pdp-color></p>
-            <div class="pdp__swatches" data-pdp-swatches></div>
-            <button type="button" class="pdp__guide" data-pdp-sizeguide>Size guide</button>
-            <div class="pdp__sizes" role="radiogroup" aria-label="Size" data-pdp-sizes></div>
-            <button type="button" class="pdp__cta" data-pdp-cta>Pre-order</button>
-            <p class="pdp__hint" role="status" data-pdp-hint></p>
-            <p class="pdp__offer" data-pdp-offer hidden></p>
-            <ul class="pdp__chips">
-              <li>Free shipping in Saigon</li>
-              <li>10% to Saigon Xanh</li>
-            </ul>
-            <div class="acc" data-pdp-acc></div>
-            <div class="pdp__nav">
-              <button type="button" data-pdp-prev>Previous piece</button>
-              <button type="button" data-pdp-next>Next piece</button>
-            </div>
-          </div>
-        </div>
-      </div>
-      <section class="pdp__more" aria-labelledby="pdp-more-title">
-        <h3 class="pdp__more-title" id="pdp-more-title">You may also like</h3>
-        <ul class="grid grid--more" data-pdp-more></ul>
-      </section>
-    </div>
-  </div>
-
-  <script src="home.js?v=3" defer></script>
+  <script src="home.js?v=4" defer></script>
   <script src="firebase-config.js?v=64"></script>
   <script type="module" src="portal/site.js?v=68"></script>
 </body>

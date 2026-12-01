@@ -13,7 +13,7 @@
 
   const section = (g, n, products) => {
     const p = products.find((x) => x.id === g.product);
-    const href = p ? `index.html#product/${p.handle}${g.color ? `/${slug(g.color)}` : ''}` : '';
+    const href = p ? `shop.html#product/${p.handle}` : '';
     return `
       <section class="cg-print" id="${g.key}" style="--accent:${g.patchColours[1].hex}" aria-labelledby="cg-${g.key}">
         <header class="cg-print__head">

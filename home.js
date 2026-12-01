@@ -1,5 +1,5 @@
-/* LA PLAGE · home page (store-front redesign).
-   Renders the shop grid and the product page from data/products.json, and runs the header, mega menu,
+/* LA PLAGE · home page and shop page (store-front redesign), shared by index.html and shop.html.
+   On shop.html it renders the grid and the product page from data/products.json; on both it runs the header, mega menu,
    announcement bar, search, filters, the mailing-list form and the scroll motion (reveals, parallax,
    the pinned lookbook, the statement that lights up). Pre-orders open through portal/site.js
    (window.laPlagePreorder). A product deep-links as #product/<handle>.
@@ -100,8 +100,8 @@
     hdr.classList.toggle('is-solid', y > 8);
     if (reduce) return;
     // hero: the photos sink slowly, the words lift and fade
-    const hh = hero.offsetHeight;
-    if (y < hh + 40) {
+    const hh = hero ? hero.offsetHeight : 0;
+    if (hero && y < hh + 40) {
       const t = `translate3d(0, ${(y * 0.26).toFixed(1)}px, 0)`;
       heroImgs.forEach((img) => { img.style.transform = t; });
       heroCopy.style.transform = `translate3d(0, ${(-y * 0.12).toFixed(1)}px, 0)`;
@@ -183,31 +183,55 @@
   mega.addEventListener('click', (e) => { if (e.target.closest('a,button')) setMega(false); });
   addEventListener('keydown', (e) => { if (e.key === 'Escape' && megaOpen) { setMega(false); openBtn.focus(); } });
 
-  /* ================= filters, sort and search ================= */
+  /* ================= which page: the home page (categories only) or the shop (grid + product pages) ================= */
+  // The home page shows the lines as tiles and links to shop.html; shop.html holds the grid, filters and product pages.
   const grid = $('[data-grid]');
+  const isShop = !!grid;
+  const pdp = $('[data-pdp]');
+  const params = new URLSearchParams(location.search);
+  const LINES = ['lagon', 'maree', 'bundle'];
+  if (!isShop && /^#product\//.test(location.hash)) location.replace(`shop.html${location.hash}`);   // old home-page product links
+
+  /* ================= filters, sort and search ================= */
+  const search = $('[data-search]');
+  const toGrid = () => { const t = $('#shop'); if (t) scrollTo({ top: t.getBoundingClientRect().top + scrollY - 10, behavior: reduce ? 'auto' : 'smooth' }); };
   const setFilter = (f) => {
-    filter = f;
-    $$('[data-filter]').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.filter === f)));
+    filter = LINES.includes(f) ? f : 'all';
+    $$('[data-filter]').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.filter === filter)));
+    // keep the address in step, so the view can be shared
+    const u = new URL(location.href);
+    if (filter === 'all') u.searchParams.delete('line'); else u.searchParams.set('line', filter);
+    if (isShop) history.replaceState(null, '', u.pathname + u.search + u.hash);
     render();
   };
-  $$('[data-filter]').forEach((b) => b.addEventListener('click', () => setFilter(b.dataset.filter)));
-  // tiles, hero pills and menu links that point at a line
-  document.addEventListener('click', (e) => {
-    const a = e.target.closest('[data-filter-link]'); if (!a) return;
-    if (search.value) { search.value = ''; query = ''; }
-    setFilter(a.dataset.filterLink);
-  });
-  $('[data-sort]').addEventListener('change', (e) => { sort = e.target.value; render(); });
-  const search = $('[data-search]');
-  let scrolledForSearch = false;
-  const toShop = () => $('#shop').scrollIntoView({ behavior: reduce ? 'auto' : 'smooth' });
-  search.addEventListener('input', () => {
-    query = search.value.trim().toLowerCase();
-    if (query && filter !== 'all') setFilter('all'); else render();
-    if (query && !scrolledForSearch) { scrolledForSearch = true; toShop(); }
-    if (!query) scrolledForSearch = false;
-  });
-  search.addEventListener('keydown', (e) => { if (e.key === 'Enter') { e.preventDefault(); toShop(); } });
+  if (isShop) {
+    filter = LINES.includes(params.get('line')) ? params.get('line') : 'all';
+    $$('[data-filter]').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.filter === filter)));
+    if (params.get('q') && search) { search.value = params.get('q'); query = search.value.trim().toLowerCase(); }
+    $$('[data-filter]').forEach((b) => b.addEventListener('click', () => setFilter(b.dataset.filter)));
+    $('[data-sort]').addEventListener('change', (e) => { sort = e.target.value; render(); });
+    // menu links to a line stay on this page: filter in place instead of reloading
+    document.addEventListener('click', (e) => {
+      const a = e.target.closest('a[data-filter-link]'); if (!a) return;
+      e.preventDefault();
+      if (search && search.value) { search.value = ''; query = ''; }
+      setFilter(a.dataset.filterLink);
+      toGrid();
+    });
+  }
+  if (search) {
+    search.addEventListener('input', () => {
+      if (!isShop) return;
+      query = search.value.trim().toLowerCase();
+      if (query && filter !== 'all') setFilter('all'); else render();
+    });
+    search.addEventListener('keydown', (e) => {
+      if (e.key !== 'Enter') return;
+      e.preventDefault();
+      if (isShop) toGrid();
+      else if (search.value.trim()) location.href = `shop.html?q=${encodeURIComponent(search.value.trim())}`;
+    });
+  }
 
   const eligible = (p) => !!(data && data.bundle && (data.bundle.eligible || []).includes(p.id));
   const lineName = (p) => (lines[p.category] || {}).name || '';
@@ -253,7 +277,7 @@
   };
   const NAMES = { all: 'View all', lagon: 'Shoreline', maree: 'Marée', bundle: 'Two for 925.000 ₫' };
   function render() {
-    if (!data) return;
+    if (!data || !isShop) return;
     const list = visible();
     grid.innerHTML = list.length
       ? list.map((p, i) => card(p, i)).join('')
@@ -265,167 +289,170 @@
     note.hidden = filter !== 'bundle' || !data.bundle;
     if (!note.hidden) note.textContent = data.bundle.label;
   }
+  const preorder = (p, size, color) => {
+    if (window.laPlagePreorder) window.laPlagePreorder(p, size, color);
+    else location.href = 'index.html#access';   // accounts unavailable: the sign-up on the home page is the way in
+  };
   const quick = (e) => {
     const b = e.target.closest('[data-quick]'); if (!b) return false;
     const p = products.find((x) => x.id === b.dataset.quick);
     preorder(p, b.dataset.size, (p.color || {}).name || '');
     return true;
   };
-  grid.addEventListener('click', quick);
-  const preorder = (p, size, color) => {
-    if (window.laPlagePreorder) window.laPlagePreorder(p, size, color);
-    else { closePdp(true); location.hash = 'access'; }
-  };
-  $('[data-bag]').addEventListener('click', () => preorder());
-
-  /* ================= product page ================= */
-  const pdp = $('[data-pdp]'), sheet = $('[data-pdp-sheet]'), more = $('[data-pdp-more]');
-  let current = -1, size = '', lastFocus = null, viaNav = false;
-
-  const acc = (title, body, open = false, key = '') => `
-    <div class="acc__item">
-      <button type="button" class="acc__btn" aria-expanded="${open}" ${key ? `data-acc="${key}"` : ''}>${esc(T(title))}<i aria-hidden="true"></i></button>
-      <div class="acc__panel"><div><div class="acc__body">${body}</div></div></div>
-    </div>`;
-  const sizeTable = () => {
-    const g = data.sizeGuide; if (!g) return `<p>${esc(T('Sizes'))}: S, M, L, XL.</p>`;
-    return `<table><thead><tr><th>cm</th>${g.sizes.map((s) => `<th>${esc(s)}</th>`).join('')}</tr></thead>
-      <tbody>${g.rows.map((r) => `<tr><td>${esc(T(r.name))}</td>${r.values.map((v) => `<td>${esc(v)}</td>`).join('')}</tr>`).join('')}</tbody></table>
-      <p><a href="help.html#sizes">${esc(T('How to measure'))}</a></p>`;
-  };
+  if (isShop) grid.addEventListener('click', quick);
+  const bag = $('[data-bag]'); if (bag) bag.addEventListener('click', () => preorder());
   const fee = () => vnd.format(Number(cfg.SHIPPING_FEE_OTHER) || 50000);
 
-  function openPdp(index, fromNav) {
-    const p = products[index]; if (!p) return;
-    const wasOpen = !pdp.hidden;
-    current = index; size = '';
-    if (!wasOpen) { lastFocus = document.activeElement; viaNav = !!fromNav; }
-    const line = lines[p.category] || {};
-    const print = guide.find((g) => g.product === p.id && !g.color);
-    const shots = [
-      { src: p.image.src, alt: p.image.alt || p.title, cls: 'pdp__shot--white' },
-      LOOK[p.id] && { src: LOOK[p.id], alt: `${p.title}, ${T('styled by the sea')}` },
-      print && print.pattern && { src: print.pattern, alt: `${p.title}: ${T('the print, up close')}` },
-      print && print.patch && { src: print.patch, alt: `${p.title}: ${T('the embroidered patch')}` },
-    ].filter(Boolean);
+  /* ================= product page (shop.html only) ================= */
+  let route = () => {};
+  if (pdp) {
+    const sheet = $('[data-pdp-sheet]'), more = $('[data-pdp-more]');
+    let current = -1, size = '', lastFocus = null, viaNav = false;
+    const acc = (title, body, open = false, key = '') => `
+      <div class="acc__item">
+        <button type="button" class="acc__btn" aria-expanded="${open}" ${key ? `data-acc="${key}"` : ''}>${esc(T(title))}<i aria-hidden="true"></i></button>
+        <div class="acc__panel"><div><div class="acc__body">${body}</div></div></div>
+      </div>`;
+    const sizeTable = () => {
+      const g = data.sizeGuide; if (!g) return `<p>${esc(T('Sizes'))}: S, M, L, XL.</p>`;
+      return `<table><thead><tr><th>cm</th>${g.sizes.map((s) => `<th>${esc(s)}</th>`).join('')}</tr></thead>
+        <tbody>${g.rows.map((r) => `<tr><td>${esc(T(r.name))}</td>${r.values.map((v) => `<td>${esc(v)}</td>`).join('')}</tr>`).join('')}</tbody></table>
+        <p><a href="help.html#sizes">${esc(T('How to measure'))}</a></p>`;
+    };
 
-    $('[data-pdp-crumbs]').innerHTML = `<button type="button" data-crumb="all">Drop 001</button><span aria-hidden="true">/</span><button type="button" data-crumb="${esc(p.category)}">${esc(line.name || '')}</button><span aria-hidden="true">/</span><span>${esc(p.title)}</span>`;
-    $('[data-pdp-title]').textContent = p.title;
-    $('[data-pdp-price]').textContent = vnd.format(p.price);
-    $('[data-pdp-desc]').textContent = p.description;
-    $('[data-pdp-color]').textContent = (p.color || {}).name || '';
-    $('[data-pdp-swatches]').innerHTML = p.color && p.color.hex ? `<span style="background:${esc(p.color.hex)}" title="${esc(p.color.name)}"></span>` : '';
-    $('[data-pdp-sizes]').innerHTML = (p.sizes || []).map((s) => `<button type="button" role="radio" aria-checked="false" data-size="${esc(s)}">${esc(s)}</button>`).join('');
-    $('[data-pdp-hint]').textContent = '';
-    const offer = $('[data-pdp-offer]');
-    offer.hidden = !eligible(p);
-    if (eligible(p)) offer.textContent = data.bundle.label;
-    $('[data-pdp-thumbs]').innerHTML = shots.map((s, i) => `<button type="button" data-shot="${i}" aria-label="${esc(T('Photo'))} ${i + 1}"${i === 0 ? ' aria-current="true"' : ''}><img src="${esc(s.src)}" alt="" loading="lazy"></button>`).join('');
-    $('[data-pdp-gallery]').innerHTML = shots.map((s, i) => `<figure class="pdp__shot ${s.cls || ''}" data-shot-at="${i}"><img src="${esc(s.src)}" alt="${esc(s.alt)}" width="1200" height="1500" ${i ? 'loading="lazy"' : ''} decoding="async"></figure>`).join('');
-    $('[data-pdp-acc]').innerHTML = [
-      acc('Details', `<p>${esc(p.description)}</p><p>${esc(line.name || '')} · ${esc(T(line.kind || ''))}. ${esc(T(line.note || ''))}</p><p>${esc(T('Made in Vietnam in a limited run.'))}</p>`, true),
-      acc('Size & fit', sizeTable(), false, 'size'),
-      print ? acc('Pattern & colours', `<p>${esc(print.name)} · ${esc(print.kind)}</p><div class="acc__dots">${(print.patternColours || []).map((c) => `<span style="background:${esc(c.hex)}" title="${esc(c.role)} ${esc(c.hex)}"></span>`).join('')}</div><p><a href="colour-guide.html">${esc(T('Open the colour guide'))}</a></p>`) : '',
-      acc('Shipping & returns', `<p>${esc(T('Ho Chi Minh City: free shipping.'))}</p><p>${esc(T('Hanoi and Huế'))}: ${esc(fee())}.</p><p>${esc(T('Pre-orders join the next production batch. We confirm each one personally and arrange payment with you directly.'))}</p><p><a href="help.html#returns">${esc(T('Returns'))}</a> · <a href="help.html#shipping">${esc(T('Shipping'))}</a></p>`),
-    ].join('');
-    // the rest of the drop, under the piece
-    more.innerHTML = products.filter((x) => x.id !== p.id).slice(0, 4).map((x, i) => card(x, i, false)).join('');
+    function openPdp(index, fromNav) {
+      const p = products[index]; if (!p) return;
+      const wasOpen = !pdp.hidden;
+      current = index; size = '';
+      if (!wasOpen) { lastFocus = document.activeElement; viaNav = !!fromNav; }
+      const line = lines[p.category] || {};
+      const print = guide.find((g) => g.product === p.id && !g.color);
+      const shots = [
+        { src: p.image.src, alt: p.image.alt || p.title, cls: 'pdp__shot--white' },
+        LOOK[p.id] && { src: LOOK[p.id], alt: `${p.title}, ${T('styled by the sea')}` },
+        print && print.pattern && { src: print.pattern, alt: `${p.title}: ${T('the print, up close')}` },
+        print && print.patch && { src: print.patch, alt: `${p.title}: ${T('the embroidered patch')}` },
+      ].filter(Boolean);
 
-    if (!wasOpen) {
-      pdp.hidden = false;
-      document.documentElement.classList.add('pdp-lock');
-      requestAnimationFrame(() => pdp.classList.add('is-open'));
-      sheet.focus({ preventScroll: true });
-    } else {
-      // replay the entrance for the new piece
-      pdp.classList.remove('is-open'); void pdp.offsetWidth; pdp.classList.add('is-open');
-    }
-    sheet.scrollTop = 0;
-    document.title = `${p.title} · LA PLAGE`;
-  }
-  function closePdp(silent) {
-    if (pdp.hidden) return;
-    pdp.classList.remove('is-open');
-    document.documentElement.classList.remove('pdp-lock');
-    setTimeout(() => { if (!pdp.classList.contains('is-open')) pdp.hidden = true; }, 220);
-    document.title = 'LA PLAGE · Dressed for golden hour.';
-    if (!silent && /^#product\//.test(location.hash)) {
-      if (viaNav) history.back();
-      else history.replaceState(null, '', location.pathname + location.search);
-    }
-    current = -1;
-    if (lastFocus && lastFocus.focus) lastFocus.focus({ preventScroll: true });
-  }
-  // moving between pieces inside the product page replaces the address, so Close and Back still leave the product page
-  const goTo = (n) => { if (!products[n]) return; history.replaceState(null, '', `#product/${products[n].handle}`); openPdp(n); };
-  $('[data-pdp-close]').addEventListener('click', () => closePdp());
-  pdp.addEventListener('keydown', (e) => {
-    if (e.key === 'Escape') { e.stopPropagation(); closePdp(); return; }
-    if (e.key === 'Tab') {   // keep focus inside the product page
-      const f = $$('button, a[href], input, select, textarea, [tabindex]:not([tabindex="-1"])', sheet).filter((el) => el.offsetParent !== null);
-      if (!f.length) return;
-      if (e.shiftKey && document.activeElement === f[0]) { e.preventDefault(); f[f.length - 1].focus(); }
-      else if (!e.shiftKey && document.activeElement === f[f.length - 1]) { e.preventDefault(); f[0].focus(); }
-    }
-  });
-  pdp.addEventListener('click', (e) => {
-    if (quick(e)) return;
-    const link = e.target.closest('[data-pdp-more] a[href^="#product/"]');
-    if (link) { e.preventDefault(); goTo(products.findIndex((x) => `#product/${x.handle}` === link.getAttribute('href'))); return; }
-    const sz = e.target.closest('[data-pdp-sizes] [data-size]');
-    if (sz) {
-      size = sz.dataset.size;
-      $$('[data-pdp-sizes] [data-size]').forEach((b) => b.setAttribute('aria-checked', String(b === sz)));
+      $('[data-pdp-crumbs]').innerHTML = `<button type="button" data-crumb="all">Drop 001</button><span aria-hidden="true">/</span><button type="button" data-crumb="${esc(p.category)}">${esc(line.name || '')}</button><span aria-hidden="true">/</span><span>${esc(p.title)}</span>`;
+      $('[data-pdp-title]').textContent = p.title;
+      $('[data-pdp-price]').textContent = vnd.format(p.price);
+      $('[data-pdp-desc]').textContent = p.description;
+      $('[data-pdp-color]').textContent = (p.color || {}).name || '';
+      $('[data-pdp-swatches]').innerHTML = p.color && p.color.hex ? `<span style="background:${esc(p.color.hex)}" title="${esc(p.color.name)}"></span>` : '';
+      $('[data-pdp-sizes]').innerHTML = (p.sizes || []).map((s) => `<button type="button" role="radio" aria-checked="false" data-size="${esc(s)}">${esc(s)}</button>`).join('');
       $('[data-pdp-hint]').textContent = '';
-      return;
-    }
-    const th = e.target.closest('[data-shot]');
-    if (th) {
-      $$('[data-shot]').forEach((b) => b.toggleAttribute('aria-current', b === th));
-      const shot = $(`[data-shot-at="${th.dataset.shot}"]`);
-      if (shot) shot.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: wide.matches ? 'start' : 'nearest', inline: 'start' });
-      return;
-    }
-    const ab = e.target.closest('.acc__btn');
-    if (ab) { ab.setAttribute('aria-expanded', String(ab.getAttribute('aria-expanded') !== 'true')); return; }
-    const crumb = e.target.closest('[data-crumb]');
-    if (crumb) {
-      closePdp();
-      setFilter(crumb.dataset.crumb === 'lagon' || crumb.dataset.crumb === 'maree' ? crumb.dataset.crumb : 'all');
-      setTimeout(() => $('#shop').scrollIntoView(), 240);
-    }
-  });
-  $('[data-pdp-sizeguide]').addEventListener('click', () => {
-    const b = $('[data-acc="size"]'); if (!b) return;
-    b.setAttribute('aria-expanded', 'true');
-    b.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'center' });
-  });
-  $('[data-pdp-cta]').addEventListener('click', () => {
-    const p = products[current]; if (!p) return;
-    if (!size) { $('[data-pdp-hint]').textContent = T('Please choose a size.'); $('[data-pdp-sizes] button')?.focus(); return; }
-    preorder(p, size, (p.color || {}).name || '');
-  });
-  const step = (d) => { if (current >= 0) goTo((current + d + products.length) % products.length); };
-  $('[data-pdp-prev]').addEventListener('click', () => step(-1));
-  $('[data-pdp-next]').addEventListener('click', () => step(1));
-  // keep the thumbnail in step with the photo in view
-  if ('IntersectionObserver' in window) {
-    const shotIo = new IntersectionObserver((ents) => ents.forEach((en) => {
-      if (en.isIntersecting) $$('[data-shot]').forEach((b) => b.toggleAttribute('aria-current', b.dataset.shot === en.target.dataset.shotAt));
-    }), { root: sheet, threshold: 0.55 });
-    new MutationObserver(() => $$('[data-shot-at]').forEach((el) => shotIo.observe(el))).observe($('[data-pdp-gallery]'), { childList: true });
-  }
+      const offer = $('[data-pdp-offer]');
+      offer.hidden = !eligible(p);
+      if (eligible(p)) offer.textContent = data.bundle.label;
+      $('[data-pdp-thumbs]').innerHTML = shots.map((s, i) => `<button type="button" data-shot="${i}" aria-label="${esc(T('Photo'))} ${i + 1}"${i === 0 ? ' aria-current="true"' : ''}><img src="${esc(s.src)}" alt="" loading="lazy"></button>`).join('');
+      $('[data-pdp-gallery]').innerHTML = shots.map((s, i) => `<figure class="pdp__shot ${s.cls || ''}" data-shot-at="${i}"><img src="${esc(s.src)}" alt="${esc(s.alt)}" width="1200" height="1500" ${i ? 'loading="lazy"' : ''} decoding="async"></figure>`).join('');
+      $('[data-pdp-acc]').innerHTML = [
+        acc('Details', `<p>${esc(p.description)}</p><p>${esc(line.name || '')} · ${esc(T(line.kind || ''))}. ${esc(T(line.note || ''))}</p><p>${esc(T('Made in Vietnam in a limited run.'))}</p>`, true),
+        acc('Size & fit', sizeTable(), false, 'size'),
+        print ? acc('Pattern & colours', `<p>${esc(print.name)} · ${esc(print.kind)}</p><div class="acc__dots">${(print.patternColours || []).map((c) => `<span style="background:${esc(c.hex)}" title="${esc(c.role)} ${esc(c.hex)}"></span>`).join('')}</div><p><a href="colour-guide.html">${esc(T('Open the colour guide'))}</a></p>`) : '',
+        acc('Shipping & returns', `<p>${esc(T('Ho Chi Minh City: free shipping.'))}</p><p>${esc(T('Hanoi and Huế'))}: ${esc(fee())}.</p><p>${esc(T('Pre-orders join the next production batch. We confirm each one personally and arrange payment with you directly.'))}</p><p><a href="help.html#returns">${esc(T('Returns'))}</a> · <a href="help.html#shipping">${esc(T('Shipping'))}</a></p>`),
+      ].join('');
+      // the rest of the drop, under the piece
+      more.innerHTML = products.filter((x) => x.id !== p.id).slice(0, 4).map((x, i) => card(x, i, false)).join('');
 
-  // #product/<handle> (also what colour-guide.html links to)
-  const route = (fromNav) => {
-    const m = /^#product\/([\w-]+)/.exec(location.hash);
-    if (!m) { if (!pdp.hidden) closePdp(true); return; }
-    const i = products.findIndex((p) => p.handle === m[1] || p.id === m[1]);
-    if (i >= 0) openPdp(i, fromNav);
-  };
-  addEventListener('hashchange', () => route(true));
-  // other scripts can still open a piece the old way
-  document.addEventListener('laplage:view', (e) => { const i = e.detail && e.detail.index; if (products[i]) location.hash = `product/${products[i].handle}`; });
+      if (!wasOpen) {
+        pdp.hidden = false;
+        document.documentElement.classList.add('pdp-lock');
+        requestAnimationFrame(() => pdp.classList.add('is-open'));
+        sheet.focus({ preventScroll: true });
+      } else {
+        // replay the entrance for the new piece
+        pdp.classList.remove('is-open'); void pdp.offsetWidth; pdp.classList.add('is-open');
+      }
+      sheet.scrollTop = 0;
+      document.title = `${p.title} · LA PLAGE`;
+    }
+    function closePdp(silent) {
+      if (pdp.hidden) return;
+      pdp.classList.remove('is-open');
+      document.documentElement.classList.remove('pdp-lock');
+      setTimeout(() => { if (!pdp.classList.contains('is-open')) pdp.hidden = true; }, 220);
+      document.title = 'LA PLAGE · Dressed for golden hour.';
+      if (!silent && /^#product\//.test(location.hash)) {
+        if (viaNav) history.back();
+        else history.replaceState(null, '', location.pathname + location.search);
+      }
+      current = -1;
+      if (lastFocus && lastFocus.focus) lastFocus.focus({ preventScroll: true });
+    }
+    // moving between pieces inside the product page replaces the address, so Close and Back still leave the product page
+    const goTo = (n) => { if (!products[n]) return; history.replaceState(null, '', `#product/${products[n].handle}`); openPdp(n); };
+    $('[data-pdp-close]').addEventListener('click', () => closePdp());
+    pdp.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') { e.stopPropagation(); closePdp(); return; }
+      if (e.key === 'Tab') {   // keep focus inside the product page
+        const f = $$('button, a[href], input, select, textarea, [tabindex]:not([tabindex="-1"])', sheet).filter((el) => el.offsetParent !== null);
+        if (!f.length) return;
+        if (e.shiftKey && document.activeElement === f[0]) { e.preventDefault(); f[f.length - 1].focus(); }
+        else if (!e.shiftKey && document.activeElement === f[f.length - 1]) { e.preventDefault(); f[0].focus(); }
+      }
+    });
+    pdp.addEventListener('click', (e) => {
+      if (quick(e)) return;
+      const link = e.target.closest('[data-pdp-more] a[href^="#product/"]');
+      if (link) { e.preventDefault(); goTo(products.findIndex((x) => `#product/${x.handle}` === link.getAttribute('href'))); return; }
+      const sz = e.target.closest('[data-pdp-sizes] [data-size]');
+      if (sz) {
+        size = sz.dataset.size;
+        $$('[data-pdp-sizes] [data-size]').forEach((b) => b.setAttribute('aria-checked', String(b === sz)));
+        $('[data-pdp-hint]').textContent = '';
+        return;
+      }
+      const th = e.target.closest('[data-shot]');
+      if (th) {
+        $$('[data-shot]').forEach((b) => b.toggleAttribute('aria-current', b === th));
+        const shot = $(`[data-shot-at="${th.dataset.shot}"]`);
+        if (shot) shot.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: wide.matches ? 'start' : 'nearest', inline: 'start' });
+        return;
+      }
+      const ab = e.target.closest('.acc__btn');
+      if (ab) { ab.setAttribute('aria-expanded', String(ab.getAttribute('aria-expanded') !== 'true')); return; }
+      const crumb = e.target.closest('[data-crumb]');
+      if (crumb) {
+        closePdp();
+        setFilter(crumb.dataset.crumb === 'lagon' || crumb.dataset.crumb === 'maree' ? crumb.dataset.crumb : 'all');
+        setTimeout(toGrid, 240);
+      }
+    });
+    $('[data-pdp-sizeguide]').addEventListener('click', () => {
+      const b = $('[data-acc="size"]'); if (!b) return;
+      b.setAttribute('aria-expanded', 'true');
+      b.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'center' });
+    });
+    $('[data-pdp-cta]').addEventListener('click', () => {
+      const p = products[current]; if (!p) return;
+      if (!size) { $('[data-pdp-hint]').textContent = T('Please choose a size.'); $('[data-pdp-sizes] button')?.focus(); return; }
+      preorder(p, size, (p.color || {}).name || '');
+    });
+    const step = (d) => { if (current >= 0) goTo((current + d + products.length) % products.length); };
+    $('[data-pdp-prev]').addEventListener('click', () => step(-1));
+    $('[data-pdp-next]').addEventListener('click', () => step(1));
+    // keep the thumbnail in step with the photo in view
+    if ('IntersectionObserver' in window) {
+      const shotIo = new IntersectionObserver((ents) => ents.forEach((en) => {
+        if (en.isIntersecting) $$('[data-shot]').forEach((b) => b.toggleAttribute('aria-current', b.dataset.shot === en.target.dataset.shotAt));
+      }), { root: sheet, threshold: 0.55 });
+      new MutationObserver(() => $$('[data-shot-at]').forEach((el) => shotIo.observe(el))).observe($('[data-pdp-gallery]'), { childList: true });
+    }
+
+
+    // #product/<handle> (also what colour-guide.html links to)
+    route = (fromNav) => {
+      const m = /^#product\/([\w-]+)/.exec(location.hash);
+      if (!m) { if (!pdp.hidden) closePdp(true); return; }
+      const i = products.findIndex((p) => p.handle === m[1] || p.id === m[1]);
+      if (i >= 0) openPdp(i, fromNav);
+    };
+    addEventListener('hashchange', () => route(true));
+    // other scripts can still open a piece the old way
+    document.addEventListener('laplage:view', (e) => { const i = e.detail && e.detail.index; if (products[i]) location.hash = `product/${products[i].handle}`; });
+  }
 
   /* ================= data ================= */
   Promise.all([
@@ -437,10 +464,11 @@
     products = (d.products || []).filter((p) => !p.hidden);
     (d.categories || []).forEach((c) => { lines[c.key] = c; });
     render();
-    $('[data-mega-pieces]').innerHTML = products.map((p) => `<li><a href="#product/${esc(p.handle)}">${esc(p.title)}</a></li>`).join('');
+    const mp = $('[data-mega-pieces]');
+    if (mp) mp.innerHTML = products.map((p) => `<li><a href="shop.html#product/${esc(p.handle)}">${esc(p.title)}</a></li>`).join('');
     route(false);
     sizeLook(); onScroll();
-  }).catch(() => { grid.innerHTML = `<li class="grid__state">${esc(T('The pieces could not be loaded. Please refresh and try again.'))}</li>`; });
+  }).catch(() => { if (grid) grid.innerHTML = `<li class="grid__state">${esc(T('The pieces could not be loaded. Please refresh and try again.'))}</li>`; });
 
   /* ================= shipping fee from the config ================= */
   $$('[data-fee-other]').forEach((el) => { el.textContent = `${fee()} ${T('shipping')}`; });

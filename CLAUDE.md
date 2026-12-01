@@ -20,7 +20,7 @@ Every `<script>`/`<link>` carries `?v=N` (e.g. `main.js?v=63`). When you change 
 
 ## Architecture
 
-**Shop page (`index.html`)**. On the redesign branch it is a store-front layout: `home.css` + `home.js` render the header, mega menu, shop grid (filters, sort, search) and the product page (`#product/<handle>`) from `data/products.json`, and open pre-orders through `window.laPlagePreorder` (`portal/site.js`). `styles.css` and `portal/portal.css` are still loaded for tokens and the account/pre-order forms. The older layout below (`main.js`, `intro.js`, `ocean.js`, `piece3d.js`) is what `main` serves, plain deferred scripts sharing no modules:
+**Home and shop pages.** On the redesign branch, `index.html` is the home page (hero, line tiles, lookbook, story, pre-order sign-in; no product grid) and `shop.html` (`/shop`) is the collection page: grid, filters (`?line=lagon|maree|bundle`, `?q=` search) and the product page (`#product/<handle>`; old `index.html#product/…` links redirect there). Both use `home.css` + `home.js`, render from `data/products.json`, and open pre-orders through `window.laPlagePreorder` (`portal/site.js`). `styles.css` and `portal/portal.css` are still loaded for tokens and the account/pre-order forms. The older layout below (`main.js`, `intro.js`, `ocean.js`, `piece3d.js`) is what `main` serves, plain deferred scripts sharing no modules:
 - `i18n.js` (in `<head>`, not deferred) picks EN/VI and swaps text before `main.js` runs, translating content added later as it appears.
 - `intro.js` plays the opening animation (`window.laPlageIntro` promise).
 - `ocean.js` is the WebGL ocean background.
