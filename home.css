@@ -224,6 +224,10 @@ body.home {
   transition: transform 700ms var(--e-out);
 }
 @media (hover: hover) and (pointer: fine) { .tile:hover img { transform: translateY(-6px) scale(1.03); } }
+/* a real flat-lay photo fills its tile (the others are cut-outs on the drawn floor until their photos arrive) */
+.tile--photo { background: #9a9894; }
+.tile--photo img { inset: 0; left: 0; top: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 45%; filter: none; }
+@media (hover: hover) and (pointer: fine) { .tile--photo:hover img { transform: scale(1.03); } }
 .tile__label {
   position: absolute; left: var(--pad); bottom: 26px; font-size: 13px; font-weight: 600; letter-spacing: 0;
   text-transform: uppercase; color: var(--np-ink); border-bottom: 1.5px solid currentColor; padding-bottom: 2px;
