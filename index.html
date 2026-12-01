@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <script src="i18n.js?v=6"></script>
+  <script src="i18n.js?v=7"></script>
   <title>LA PLAGE · Dressed for golden hour.</title>
   <meta name="description" content="LA PLAGE. Beachwear made by students in Saigon. Few pieces, made well. Drop 001 · Summer.">
   <meta name="theme-color" content="#FFFFFF">
@@ -21,11 +21,11 @@
   <meta name="twitter:image" content="https://laplage.store/assets/brand/og-image.png?v=2">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,300;0,400;0,500;0,600;1,300&family=Lora:wght@400&display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,300;0,400;0,500;0,600;1,300&family=Instrument+Serif:ital@0;1&family=Lora:wght@400&display=swap">
   <link rel="stylesheet" href="styles.css?v=67">
   <link rel="stylesheet" href="portal/portal.css?v=56">
-  <link rel="stylesheet" href="home.css?v=7">
-  <link rel="preload" as="image" href="assets/img/lookbook/look-01.webp">
+  <link rel="stylesheet" href="home.css?v=9">
+  <link rel="preload" as="image" href="assets/img/campaign/umbrella.webp">
   <script>document.documentElement.classList.replace('no-js','js')</script>
 </head>
 <body class="home">
@@ -118,17 +118,17 @@
   <div class="scrim" data-scrim hidden></div>
 
   <main id="main">
-    <!-- Hero: three looks side by side, the line set big across them -->
+    <!-- Hero: three campaign photos side by side, the line set big across them -->
     <section class="tri" id="top" aria-labelledby="hero-title" data-hero>
       <div class="tri__panels" data-hero-panels>
-        <a class="tri__panel" href="shop.html#product/lagon-short" aria-label="Lagon Short">
-          <img src="assets/img/lookbook/look-01.webp" alt="Lagon Short in blue camo hibiscus resting on a sun lounger beside a bright blue pool" width="1200" height="1500" style="object-position:68% 50%" fetchpriority="high" decoding="async">
+        <a class="tri__panel" href="shop.html" aria-label="Shop the drop">
+          <img src="assets/img/campaign/umbrella.webp" alt="An orange and white striped beach umbrella over two sun loungers with orange towels, facing the sea" width="1200" height="1500" style="object-position:50% 62%" fetchpriority="high" decoding="async">
         </a>
-        <a class="tri__panel" href="shop.html#product/corail-patch-short" aria-label="Corail Short">
-          <img src="assets/img/lookbook/look-02.webp" alt="Corail Short in pink floral hung over a wooden rail at sunset with the sea behind" width="1200" height="1500" decoding="async">
+        <a class="tri__panel" href="shop.html" aria-label="Shop the drop">
+          <img src="assets/img/campaign/float.webp" alt="Someone in striped swim shorts carrying a big blue and cream swim ring along the beach" width="1080" height="1350" style="object-position:52% 55%" decoding="async">
         </a>
-        <a class="tri__panel" href="shop.html#product/palmier-short" aria-label="Palmier Short">
-          <img src="assets/img/lookbook/look-03.webp" alt="Palmier Short in palm print laid on a surfboard on the sand beside two coconuts" width="1200" height="1500" style="object-position:30% 50%" decoding="async">
+        <a class="tri__panel" href="shop.html" aria-label="Shop the drop">
+          <img src="assets/img/campaign/lifeguard.webp" alt="A lifeguard in red under a blue and white striped umbrella, with a yellow paddleboard on the sand" width="695" height="870" style="object-position:48% 55%" decoding="async">
         </a>
       </div>
       <div class="tri__copy" data-hero-copy>
@@ -174,7 +174,7 @@
 
     <!-- Editorial banner: the photo settles as you scroll to it -->
     <section class="banner" aria-labelledby="banner-title" data-banner>
-      <div class="banner__media"><img class="banner__img" src="assets/hero/beach.jpg" alt="A white sand beach and a wooden boat on turquoise water, seen from above" width="3840" height="2560" loading="lazy" decoding="async" data-banner-img></div>
+      <div class="banner__media"><img class="banner__img" src="assets/img/campaign/road.webp" alt="A cream vintage car with luggage on the roof driving down a coast road towards a long beach and bay" width="1195" height="1600" style="object-position:50% 86%" loading="lazy" decoding="async" data-banner-img></div>
       <div class="banner__copy">
         <p class="eyebrow" data-rv>Drop 001 · Summer</p>
         <h2 class="banner__title" id="banner-title" data-words>Few pieces. Made well.</h2>
@@ -221,20 +221,20 @@
 
     <!-- Two half banners -->
     <section class="duo" aria-label="More from LA PLAGE">
-      <a class="duo__item" href="colour-guide.html" data-rv>
-        <div class="duo__media"><img src="assets/img/guide/lagon-pattern.webp" alt="" loading="lazy" decoding="async" data-drift></div>
+      <a class="duo__item" href="#lookbook" data-rv>
+        <div class="duo__media"><img src="assets/img/campaign/car.webp" alt="" style="object-position:50% 70%" loading="lazy" decoding="async" data-drift></div>
+        <div class="duo__copy">
+          <p class="eyebrow">Lookbook</p>
+          <h2 class="duo__title">Days by the sea.</h2>
+          <span class="pill">Lookbook</span>
+        </div>
+      </a>
+      <a class="duo__item" href="colour-guide.html" data-rv style="--d:90ms">
+        <div class="duo__media"><img src="assets/img/guide/palmier-pattern.webp" alt="" loading="lazy" decoding="async" data-drift></div>
         <div class="duo__copy">
           <p class="eyebrow">Colour guide</p>
           <h2 class="duo__title">Every print, up close.</h2>
           <span class="pill">Explore</span>
-        </div>
-      </a>
-      <a class="duo__item" href="#story" data-rv style="--d:90ms">
-        <div class="duo__media"><img src="assets/img/guide/palmier-pattern.webp" alt="" loading="lazy" decoding="async" data-drift></div>
-        <div class="duo__copy">
-          <p class="eyebrow">Saigon Xanh</p>
-          <h2 class="duo__title">10% of our profit.</h2>
-          <span class="pill">Our story</span>
         </div>
       </a>
     </section>
@@ -253,7 +253,7 @@
         <dl class="ship__rows"><div><dt>Shipping</dt><dd data-fee-only>50.000 ₫</dd></div><div><dt>Production</dt><dd>Next batch</dd></div></dl>
       </div>
       <div class="ship__city" data-rv style="--d:160ms">
-        <h3>Huế</h3>
+        <h3>Hue</h3>
         <p class="ship__fee" data-fee-other>50.000 ₫ shipping</p>
         <dl class="ship__rows"><div><dt>Shipping</dt><dd data-fee-only>50.000 ₫</dd></div><div><dt>Production</dt><dd>Next batch</dd></div></dl>
       </div>
@@ -342,7 +342,7 @@
     <p class="ft__word" aria-hidden="true" data-word>LA PLAGE</p>
   </footer>
 
-  <script src="home.js?v=6" defer></script>
+  <script src="home.js?v=7" defer></script>
   <script src="firebase-config.js?v=64"></script>
   <script type="module" src="portal/site.js?v=68"></script>
 </body>

@@ -47,6 +47,24 @@
     el.setAttribute('data-i18n-skip', '');   // already translated; keep i18n.js from touching the pieces
     return n;
   };
+  // the headline serif has no Vietnamese accents: in Vietnamese those headlines are written without them
+  const HEADS = '.tri__title, .banner__title, .duo__title, .lb__title, .say__text, .ls-story__title, .ls-access__title, .shop__title, .pdp__title, .pdp__more-title, .mega__big a, .mega__feature span, .ship__city h3, .run__track span, .pf-title, .pf-done__title';
+  const bare = (t) => t.normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/đ/g, 'd').replace(/Đ/g, 'D').normalize('NFC');
+  const unaccent = (root) => {
+    if (document.documentElement.lang !== 'vi' || !root || root.nodeType !== 1) return;
+    const els = root.matches(HEADS) ? [root, ...root.querySelectorAll(HEADS)] : [...root.querySelectorAll(HEADS)];
+    els.forEach((el) => {
+      const w = document.createTreeWalker(el, NodeFilter.SHOW_TEXT);
+      for (let n = w.nextNode(); n; n = w.nextNode()) { const b = bare(n.data); if (b !== n.data) n.data = b; }
+    });
+  };
+  unaccent(document.body);
+  // headlines added or changed later (shop title, product page, pre-order panel)
+  new MutationObserver((recs) => recs.forEach((r) => {
+    const host = (node) => { const el = node.nodeType === 1 ? node : node.parentElement; return el && (el.closest(HEADS) || el); };
+    if (r.type === 'characterData') { const h = host(r.target); if (h && h.closest(HEADS)) unaccent(h); return; }
+    r.addedNodes.forEach((n) => { const h = host(n); if (h) unaccent(h); });
+  })).observe(document.body, { childList: true, subtree: true, characterData: true });
   $$('[data-words]').forEach((el) => splitWords(el, 'wd', true));
   const word = $('[data-word]');
   if (word) {
