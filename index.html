@@ -21,10 +21,10 @@
   <meta name="twitter:image" content="https://laplage.store/assets/brand/og-image.png?v=2">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,300;0,400;0,500;0,600;1,300&family=Instrument+Serif:ital@0;1&family=Lora:wght@400&display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,300;0,400;0,500;0,600;1,300&family=Instrument+Serif:ital@0;1&family=Lora:ital,wght@0,400;0,500;1,400&display=swap">
   <link rel="stylesheet" href="styles.css?v=67">
   <link rel="stylesheet" href="portal/portal.css?v=56">
-  <link rel="stylesheet" href="home.css?v=9">
+  <link rel="stylesheet" href="home.css?v=10">
   <link rel="preload" as="image" href="assets/img/campaign/umbrella.webp">
   <script>document.documentElement.classList.replace('no-js','js')</script>
 </head>
@@ -118,6 +118,27 @@
   <div class="scrim" data-scrim hidden></div>
 
   <main id="main">
+    <!-- Landing: the live ocean (ocean.js, only in this section), the LA PLAGE logo in 3D (drag to turn it) and the turning slogan (land.js) -->
+    <section class="hero hero--ocean land" id="welcome" aria-labelledby="land-title">
+      <canvas class="hero__ocean" data-ocean aria-hidden="true"></canvas>
+      <div class="hero__veil" aria-hidden="true"></div>
+      <div class="hero__content">
+        <div class="logo3d" data-logo3d role="img" aria-label="LA PLAGE logo. Drag to turn it around.">
+          <div class="logo3d__stage">
+            <div class="logo3d__obj" data-logo3d-obj></div>
+          </div>
+          <span class="logo3d__shadow" aria-hidden="true"></span>
+        </div>
+        <p class="label hero__label">Drop 001 · Summer · Made in Saigon</p>
+        <h2 class="hero__title" id="land-title">
+          <span class="visually-hidden">Dressed for golden hour.</span>
+          <span class="hero__lead" aria-hidden="true">Dressed for</span>
+          <span class="slogan" aria-hidden="true" data-slogan><em class="slogan__line is-on">golden hour.</em></span>
+        </h2>
+        <a class="link link--underlined hero__cta" href="#top">Enter the collection</a>
+      </div>
+    </section>
+
     <!-- Hero: three campaign photos side by side, the line set big across them -->
     <section class="tri" id="top" aria-labelledby="hero-title" data-hero>
       <div class="tri__panels" data-hero-panels>
@@ -342,7 +363,9 @@
     <p class="ft__word" aria-hidden="true" data-word>LA PLAGE</p>
   </footer>
 
-  <script src="home.js?v=7" defer></script>
+  <script src="ocean.js?v=46" defer></script>
+  <script src="land.js?v=1" defer></script>
+  <script src="home.js?v=8" defer></script>
   <script src="firebase-config.js?v=64"></script>
   <script type="module" src="portal/site.js?v=68"></script>
 </body>

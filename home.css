@@ -684,3 +684,18 @@ html.pdp-lock { overflow: hidden; }
 @media (max-width: 860px) {
   .tri__title { font-size: clamp(60px, 18vw, 100px); margin: 0 auto; }
 }
+
+/* ---------- ocean landing (the live site's welcome), above everything else on the home page ----------
+   Uses the hero, slogan and 3D logo styles from styles.css; the ocean stays inside this section. */
+.land { margin-top: 0; min-height: calc(100svh - var(--bar-h)); background: linear-gradient(180deg, #2A6FA8 0%, #9CC7DE 46%, #0E4A6B 47%, #04243A 100%); }
+.land .hero__veil {
+  background:
+    radial-gradient(60% 45% at 50% 30%, rgba(4, 30, 52, .34), rgba(4, 30, 52, 0) 72%),
+    linear-gradient(180deg, rgba(4, 30, 52, .35) 0, rgba(4, 30, 52, 0) 160px);
+}
+.land .hero__content { padding-top: calc(var(--hdr-h) + 2vh); }
+.land .hero__label { font-family: var(--sans); font-size: 11px; letter-spacing: .26em; text-transform: uppercase; }
+.land .hero__title { font-family: "Lora", Georgia, serif; letter-spacing: -0.01em; max-width: none; line-height: 1.1; }
+.land .hero__cta { font-family: var(--sans); font-size: 11px; letter-spacing: .26em; text-transform: uppercase; color: #fff; padding-bottom: 6px; }
+.land .logo3d__text { font-family: "Lora", Georgia, serif; }
+@media (prefers-reduced-motion: reduce) { .land .logo3d__stage, .land .logo3d__shadow, .land .slogan__line { animation: none; } }

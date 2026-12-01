@@ -118,12 +118,14 @@
     hdr.classList.toggle('is-solid', y > 8);
     if (reduce) return;
     // hero: the photos sink slowly, the words lift and fade
+    // (measured from where the photo hero starts, since the ocean landing now sits above it)
     const hh = hero ? hero.offsetHeight : 0;
-    if (hero && y < hh + 40) {
-      const t = `translate3d(0, ${(y * 0.26).toFixed(1)}px, 0)`;
+    const hy = hero ? Math.max(0, y - hero.offsetTop) : 0;
+    if (hero && hy < hh + 40) {
+      const t = `translate3d(0, ${(hy * 0.26).toFixed(1)}px, 0)`;
       heroImgs.forEach((img) => { img.style.transform = t; });
-      heroCopy.style.transform = `translate3d(0, ${(-y * 0.12).toFixed(1)}px, 0)`;
-      heroCopy.style.opacity = String(clamp(1 - y / (hh * 0.7)));
+      heroCopy.style.transform = `translate3d(0, ${(-hy * 0.12).toFixed(1)}px, 0)`;
+      heroCopy.style.opacity = String(clamp(1 - hy / (hh * 0.7)));
     }
     // banner: the photo settles from a slight zoom as it reaches the middle of the screen
     if (banner) {
