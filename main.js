@@ -175,12 +175,13 @@
   let categories = [];
   let sizeGuide = null;
   let bundle = null;   // "any two for 925.000 ₫" in data/products.json   // measurements for the product view's "Size guide"
-  // one row per line (Shoreline, Soleil, Marée), each on its own stretch of sand
+  // one row per line, in the order of data/products.json "categories" (the dearest line first), each on its own stretch of sand
   const renderRows = (products) => {
     const lines = categories.length ? categories : [{ key: '', name: 'Drop 001', kind: '', note: '' }];
     let n = 0;   // lines with nothing on show are left out, and the rest are numbered in order
     lines.forEach((c) => {
-      const items = products.map((p, i) => [p, i]).filter(([p]) => !c.key || p.category === c.key);
+      // within a line the dearest piece comes first; pieces at the same price keep their order in the data
+      const items = products.map((p, i) => [p, i]).filter(([p]) => !c.key || p.category === c.key).sort(([a], [b]) => (b.price || 0) - (a.price || 0));
       if (!items.length) return;
       n += 1;
       const row = document.createElement('section');
