@@ -699,3 +699,15 @@ html.pdp-lock { overflow: hidden; }
 .land .hero__cta { font-family: var(--sans); font-size: 11px; letter-spacing: .26em; text-transform: uppercase; color: #fff; padding-bottom: 6px; }
 .land .logo3d__text { font-family: "Lora", Georgia, serif; }
 @media (prefers-reduced-motion: reduce) { .land .logo3d__stage, .land .logo3d__shadow, .land .slogan__line { animation: none; } }
+
+/* Coming soon tiles: the photo is hidden behind frosted glass, with "Coming soon" across the middle */
+.tile--soon img { filter: blur(26px) saturate(.7); transform: scale(1.15); }
+.tile--soon::after { content: ""; position: absolute; inset: 0; background: rgba(236, 231, 223, .55); pointer-events: none; }
+.tile--soon .tile__soon {
+  top: 50%; left: 50%; transform: translate(-50%, -50%); z-index: 1; white-space: nowrap;
+  padding: 0; background: none; border-radius: 0;
+  font-family: var(--head); font-size: clamp(30px, 3vw, 46px); font-weight: 400; letter-spacing: -0.01em; color: var(--np-ink);
+}
+.tile--soon .tile__label { z-index: 1; }
+@media (hover: hover) and (pointer: fine) { .tile--soon:hover img { transform: scale(1.15); } }
+@media (max-width: 860px) { .tile--soon .tile__soon { font-size: clamp(24px, 7vw, 34px); } }
