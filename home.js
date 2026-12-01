@@ -189,7 +189,9 @@
   const isShop = !!grid;
   const pdp = $('[data-pdp]');
   const params = new URLSearchParams(location.search);
-  const LINES = ['lagon', 'maree', 'bundle'];
+  // lines (category in products.json), the two-piece offer, and garment types (from the tags: short, tee)
+  const LINES = ['lagon', 'maree', 'bundle', 'shorts', 'tees'];
+  const TYPE_TAG = { shorts: 'short', tees: 'tee' };
   if (!isShop && /^#product\//.test(location.hash)) location.replace(`shop.html${location.hash}`);   // old home-page product links
 
   /* ================= filters, sort and search ================= */
@@ -205,7 +207,8 @@
     render();
   };
   if (isShop) {
-    filter = LINES.includes(params.get('line')) ? params.get('line') : 'all';
+    const want = params.get('line') || params.get('type');
+    filter = LINES.includes(want) ? want : 'all';
     $$('[data-filter]').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.filter === filter)));
     if (params.get('q') && search) { search.value = params.get('q'); query = search.value.trim().toLowerCase(); }
     $$('[data-filter]').forEach((b) => b.addEventListener('click', () => setFilter(b.dataset.filter)));
@@ -238,6 +241,7 @@
   const visible = () => {
     let list = products.filter((p) => {
       if (filter === 'bundle') return eligible(p);
+      if (TYPE_TAG[filter]) return (p.tags || []).includes(TYPE_TAG[filter]);
       if (filter !== 'all') return p.category === filter;
       return true;
     });
@@ -252,9 +256,9 @@
 
   /* ================= shop grid ================= */
   const card = (p, i, reveal = true) => {
-    const look = LOOK[p.id];
+    const look = LOOK[p.id] || (p.imageHover && p.imageHover.src);   // a styled photo, or the back of the piece
     const second = look
-      ? `<img class="pcard__b" src="${esc(look)}" alt="" width="1200" height="1500" loading="lazy" decoding="async">`
+      ? `<img class="pcard__b${p.imageHover && !LOOK[p.id] ? ' pcard__b--white' : ''}" src="${esc(look)}" alt="" width="1200" height="1500" loading="lazy" decoding="async">`
       : `<img class="pcard__b pcard__b--cut" src="${esc(p.cutout)}" alt="" width="1200" height="1500" loading="lazy" decoding="async">`;
     return `
       <li class="pcard"${reveal ? ` data-rv style="--d:${(i % 4) * 70}ms"` : ''}>
@@ -275,7 +279,7 @@
         </a>
       </li>`;
   };
-  const NAMES = { all: 'View all', lagon: 'Shoreline', maree: 'Marée', bundle: 'Two for 925.000 ₫' };
+  const NAMES = { all: 'View all', lagon: 'Shoreline', maree: 'Marée', bundle: 'Two for 925.000 ₫', shorts: 'Shorts', tees: 'T-shirts' };
   function render() {
     if (!data || !isShop) return;
     const list = visible();
@@ -326,9 +330,11 @@
       current = index; size = '';
       if (!wasOpen) { lastFocus = document.activeElement; viaNav = !!fromNav; }
       const line = lines[p.category] || {};
+      const isShort = (p.tags || []).includes('short');
       const print = guide.find((g) => g.product === p.id && !g.color);
       const shots = [
         { src: p.image.src, alt: p.image.alt || p.title, cls: 'pdp__shot--white' },
+        p.imageHover && { src: p.imageHover.src, alt: p.imageHover.alt || p.title, cls: 'pdp__shot--white' },
         LOOK[p.id] && { src: LOOK[p.id], alt: `${p.title}, ${T('styled by the sea')}` },
         print && print.pattern && { src: print.pattern, alt: `${p.title}: ${T('the print, up close')}` },
         print && print.patch && { src: print.patch, alt: `${p.title}: ${T('the embroidered patch')}` },
@@ -348,8 +354,9 @@
       $('[data-pdp-thumbs]').innerHTML = shots.map((s, i) => `<button type="button" data-shot="${i}" aria-label="${esc(T('Photo'))} ${i + 1}"${i === 0 ? ' aria-current="true"' : ''}><img src="${esc(s.src)}" alt="" loading="lazy"></button>`).join('');
       $('[data-pdp-gallery]').innerHTML = shots.map((s, i) => `<figure class="pdp__shot ${s.cls || ''}" data-shot-at="${i}"><img src="${esc(s.src)}" alt="${esc(s.alt)}" width="1200" height="1500" ${i ? 'loading="lazy"' : ''} decoding="async"></figure>`).join('');
       $('[data-pdp-acc]').innerHTML = [
-        acc('Details', `<p>${esc(p.description)}</p><p>${esc(line.name || '')} · ${esc(T(line.kind || ''))}. ${esc(T(line.note || ''))}</p><p>${esc(T('Made in Vietnam in a limited run.'))}</p>`, true),
-        acc('Size & fit', sizeTable(), false, 'size'),
+        // the line note and the size table describe the shorts; other pieces only list their sizes
+        acc('Details', `<p>${esc(p.description)}</p>${isShort ? `<p>${esc(line.name || '')} · ${esc(T(line.kind || ''))}. ${esc(T(line.note || ''))}</p>` : ''}<p>${esc(T('Made in Vietnam in a limited run.'))}</p>`, true),
+        acc('Size & fit', isShort ? sizeTable() : `<p>${esc(T('Sizes'))}: ${esc((p.sizes || []).join(', '))}.</p><p><a href="contact.html">${esc(T('Ask us for measurements'))}</a></p>`, false, 'size'),
         print ? acc('Pattern & colours', `<p>${esc(print.name)} · ${esc(print.kind)}</p><div class="acc__dots">${(print.patternColours || []).map((c) => `<span style="background:${esc(c.hex)}" title="${esc(c.role)} ${esc(c.hex)}"></span>`).join('')}</div><p><a href="colour-guide.html">${esc(T('Open the colour guide'))}</a></p>`) : '',
         acc('Shipping & returns', `<p>${esc(T('Ho Chi Minh City: free shipping.'))}</p><p>${esc(T('Hanoi and Huế'))}: ${esc(fee())}.</p><p>${esc(T('Pre-orders join the next production batch. We confirm each one personally and arrange payment with you directly.'))}</p><p><a href="help.html#returns">${esc(T('Returns'))}</a> · <a href="help.html#shipping">${esc(T('Shipping'))}</a></p>`),
       ].join('');

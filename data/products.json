@@ -398,8 +398,7 @@
         "width": 1200,
         "height": 1500
       },
-      "available": false,
-      "hidden": true,
+      "available": true,
       "tags": [
         "tee",
         "drop-001"
