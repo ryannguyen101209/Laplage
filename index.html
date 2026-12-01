@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <script src="i18n.js?v=3"></script>
+  <script src="i18n.js?v=4"></script>
   <title>LA PLAGE · Dressed for golden hour.</title>
   <meta name="description" content="LA PLAGE. Beachwear made by students in Saigon. Few pieces, made well. Drop 001 · Summer.">
   <meta name="theme-color" content="#FFFFFF">
@@ -24,7 +24,7 @@
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,300;0,400;0,500;0,600;1,300&family=Lora:wght@400&display=swap">
   <link rel="stylesheet" href="styles.css?v=67">
   <link rel="stylesheet" href="portal/portal.css?v=56">
-  <link rel="stylesheet" href="home.css?v=5">
+  <link rel="stylesheet" href="home.css?v=6">
   <link rel="preload" as="image" href="assets/img/lookbook/look-01.webp">
   <script>document.documentElement.classList.replace('no-js','js')</script>
 </head>
@@ -143,22 +143,25 @@
     </section>
 
     <!-- Lines: four tiles, edge to edge -->
-    <section class="tiles" aria-label="Shop by line">
-      <a class="tile tile--photo" href="shop.html?line=lagon" data-filter-link="lagon" data-rv style="--d:0ms">
+    <section class="tiles" aria-label="Shop by category">
+      <a class="tile tile--photo" href="shop.html" data-filter-link="all" data-rv style="--d:0ms">
         <img src="assets/img/flatlay/lagon-flatlay.webp" alt="" width="1200" height="1505" loading="lazy" decoding="async">
-        <span class="tile__label">Shoreline</span>
+        <span class="tile__label">Shorts</span>
       </a>
-      <a class="tile tile--photo" href="shop.html?line=maree" data-filter-link="maree" data-rv style="--d:70ms">
-        <img src="assets/img/flatlay/maree-flatlay.webp" alt="" width="1200" height="1505" loading="lazy" decoding="async">
-        <span class="tile__label">Marée</span>
+      <a class="tile tile--photo tile--soon" href="#news" data-rv style="--d:70ms">
+        <img src="assets/img/flatlay/hoodie-flatlay.webp" alt="" width="1200" height="1505" loading="lazy" decoding="async">
+        <span class="tile__soon">Coming soon</span>
+        <span class="tile__label">Hoodies</span>
       </a>
-      <a class="tile tile--photo" href="shop.html?line=bundle" data-filter-link="bundle" data-rv style="--d:140ms">
-        <img src="assets/img/flatlay/corail-flatlay.webp" alt="" width="1200" height="1505" loading="lazy" decoding="async">
-        <span class="tile__label">Two for 925.000 ₫</span>
+      <a class="tile tile--photo tile--soon" href="#news" data-rv style="--d:140ms">
+        <img src="assets/img/flatlay/floor-a.webp" alt="" width="1200" height="1505" loading="lazy" decoding="async">
+        <span class="tile__soon">Coming soon</span>
+        <span class="tile__label">T-shirts</span>
       </a>
-      <a class="tile tile--photo" href="colour-guide.html" data-rv style="--d:210ms">
-        <img src="assets/img/flatlay/palmier-flatlay.webp" alt="" width="1200" height="1505" loading="lazy" decoding="async">
-        <span class="tile__label">Colour guide</span>
+      <a class="tile tile--photo tile--soon" href="#news" data-rv style="--d:210ms">
+        <img src="assets/img/flatlay/floor-b.webp" alt="" width="1200" height="1505" loading="lazy" decoding="async">
+        <span class="tile__soon">Coming soon</span>
+        <span class="tile__label">Accessories</span>
       </a>
     </section>
 
@@ -289,7 +292,7 @@
   <!-- Footer -->
   <footer class="ft">
     <div class="ft__top">
-      <form class="ft__news" novalidate data-news>
+      <form class="ft__news" id="news" novalidate data-news>
         <p class="ft__h">Stay in the loop</p>
         <p class="ft__sub">News of every drop, first.</p>
         <div class="ft__field">

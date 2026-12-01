@@ -228,6 +228,12 @@ body.home {
 .tile--photo { background: #9a9894; }
 .tile--photo img { inset: 0; left: 0; top: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 45%; filter: none; }
 @media (hover: hover) and (pointer: fine) { .tile--photo:hover img { transform: scale(1.03); } }
+/* categories not in the shop yet: a small tag, and the tile leads to the mailing-list sign-up */
+.tile__soon {
+  position: absolute; top: 16px; left: var(--pad); padding: 4px 10px; border-radius: 999px;
+  background: #fff; color: var(--np-ink); font-size: 12px; font-weight: 500; letter-spacing: 0;
+}
+.ft__news { scroll-margin-top: calc(var(--hdr-h) + 24px); }
 .tile__label {
   position: absolute; left: var(--pad); bottom: 26px; font-size: 13px; font-weight: 600; letter-spacing: 0;
   text-transform: uppercase; color: var(--np-ink); border-bottom: 1.5px solid currentColor; padding-bottom: 2px;
