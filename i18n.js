@@ -11,7 +11,7 @@
    - English stays in the HTML and the scripts. In Vietnamese, the text is swapped for the translation below just
      before main.js runs, and anything the scripts add later (the shop, product view, pre-order form, account,
      payment, contact) is translated as it appears.
-   - Kept in English on purpose, as the brand voice: LA PLAGE, product names, line names (Shoreline, Soleil, Marée),
+   - Kept in English on purpose, as the brand voice: LA PLAGE, product names, the Soleil line,
      colour names, and the "Dressed for golden hour." hero.
 
    Editing the copy
@@ -164,6 +164,7 @@
     'Few pieces, made well': 'Ít mẫu, làm kỹ',
     'Each drop is small. We would rather make fewer things and make them properly.': 'Mỗi drop đều nhỏ. Chúng tôi thà làm ít hơn nhưng làm cho đúng.',
     'Sand & sea, both': 'Cả cát lẫn biển',
+    'Beach shorts to swim in, casual shorts for long lunches. Every pair belongs on the beach and in the water.': 'Quần đi biển để bơi, quần casual cho những bữa trưa dài. Chiếc nào cũng hợp trên bãi biển lẫn dưới nước.',
     'Shoreline to move in, Marée for long lunches. Every line belongs on the beach and in the water.': 'Shoreline để vận động, Marée cho những bữa trưa dài. Dòng nào cũng hợp trên bãi biển lẫn dưới nước.',
     'Made by students in Saigon': 'Do sinh viên Sài Gòn làm ra',
     'Designed between classes, made in Vietnam in limited runs, so each piece stays a little special. Members hear about every drop first.': 'Thiết kế giữa những giờ học, sản xuất tại Việt Nam với số lượng giới hạn, để mỗi món đồ luôn có chút đặc biệt. Thành viên luôn được biết trước về mỗi drop.',
@@ -171,6 +172,11 @@
     '10% of our profit goes to Saigon Xanh.': '10% lợi nhuận của chúng tôi được dành cho Sài Gòn Xanh.',
 
     // shop: lines, cards, product view (main.js + data/products.json)
+    'Casual Shorts': 'Quần Short Casual',
+    'Beach Shorts': 'Quần Short Đi Biển',
+    'Swim & sand': 'Bơi & cát',
+    'Seersucker and soft stripes for long lunches and evenings by the sea.': 'Vải seersucker và sọc nhẹ nhàng cho những bữa trưa dài và buổi tối bên biển.',
+    'Quick-drying prints for the swim, the sand and the shallows.': 'Họa tiết nhanh khô cho những lần bơi, trên cát và nơi nước cạn.',
     'Beach sport': 'Thể thao bãi biển',
     'Swim trunks': 'Quần bơi',
     'Old money': 'Phong cách old money',
@@ -638,7 +644,7 @@
     [/^Two for (.+): mix any two of Lagon, Corail and Palmier\.$/, (m) => `Mua 2 chỉ ${m[1]}: chọn 2 quần bất kỳ trong Lagon, Corail và Palmier.`],
     [/^Two for (.+)$/, (m) => `Mua 2 giá ${m[1]}`],
     [/^(.+), (.+), (.+)\. View details$/, (m) => `${m[1]}, ${m[2].replace(/ or /g, ' hoặc ')}, ${m[3]}. Xem chi tiết`],
-    [/^(Shoreline|Soleil|Marée|Drop 001), (.+)$/, (m) => `${m[1]}, ${tr(m[2]) || m[2]}`],
+    [/^(Casual Shorts|Beach Shorts|Shoreline|Soleil|Marée|Drop 001), (.+)$/, (m) => `${tr(m[1]) || m[1]}, ${tr(m[2]) || m[2]}`],
     [/^View the (.+)$/, (m) => `Xem ${m[1]}`],
     [/^Side of the (.+)$/, (m) => `Mặt của ${m[1]}`],
     [/^Pre-order the (.+)$/, (m) => `Đặt trước ${m[1]}`],

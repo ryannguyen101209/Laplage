@@ -20,7 +20,7 @@ Every `<script>`/`<link>` carries `?v=N` (e.g. `main.js?v=63`). When you change 
 
 ## Architecture
 
-**Home and shop pages.** On the redesign branch, `index.html` is the home page (hero, line tiles, lookbook, story, pre-order sign-in; no product grid) and `shop.html` (`/shop`) is the collection page: grid, filters (`?line=lagon|maree|bundle`, `?q=` search) and the product page (`#product/<handle>`; old `index.html#product/…` links redirect there). Both use `home.css` + `home.js`, render from `data/products.json`, and open pre-orders through `window.laPlagePreorder` (`portal/site.js`). `styles.css` and `portal/portal.css` are still loaded for tokens and the account/pre-order forms. The older layout below (`main.js`, `intro.js`, `ocean.js`, `piece3d.js`) is what `main` serves, plain deferred scripts sharing no modules:
+**Home and shop pages.** On the redesign branch, `index.html` is the home page (hero, line tiles, lookbook, story, pre-order sign-in; no product grid) and `shop.html` (`/shop`) is the collection page: grid, filters (`?line=lagon|maree|bundle`, `?type=shorts|tees`, `?q=` search) and the product page (`#product/<handle>`; old `index.html#product/…` links redirect there). Both use `home.css` + `home.js`, render from `data/products.json`, and open pre-orders through `window.laPlagePreorder` (`portal/site.js`). `styles.css` and `portal/portal.css` are still loaded for tokens and the account/pre-order forms. The older layout below (`main.js`, `intro.js`, `ocean.js`, `piece3d.js`) is what `main` serves, plain deferred scripts sharing no modules:
 - `i18n.js` (in `<head>`, not deferred) picks EN/VI and swaps text before `main.js` runs, translating content added later as it appears.
 - `intro.js` plays the opening animation (`window.laPlageIntro` promise).
 - `ocean.js` is the WebGL ocean background.
@@ -53,7 +53,7 @@ Every `<script>`/`<link>` carries `?v=N` (e.g. `main.js?v=63`). When you change 
 ## Content data
 
 **`data/products.json`**, one entry per piece:
-- `category` is the *line*, keyed to `categories`: `lagon` → Shoreline, `riva` → Soleil, `maree` → Marée.
+- `category` is the *line*, keyed to `categories`: `maree` → Marée, `lagon` → Shoreline, `riva` → Soleil (resting). Rows follow the order of `categories` (dearest line first) and sort pieces by price, highest first.
 - `collection` is the Sea/Sand panel it appears in (`sea` or `sand`).
 - `"hidden": true` rests a piece: it stays in the data so past orders still resolve, but the shop and order form skip it.
 - `colors` (optional) gives a piece several colourways, each with its own `image`/`cutout`. Orders record the chosen `color`.
@@ -63,4 +63,4 @@ Every `<script>`/`<link>` carries `?v=N` (e.g. `main.js?v=63`). When you change 
 
 ## Copy and language
 
-When you change English text on a customer page, update its key in `i18n.js` (`T` for plain strings, `H` for strings with inline tags), or that line stays English in Vietnamese mode. Brand voice kept in English on purpose: LA PLAGE, product, line and colour names. The admin pages (`admin.html`, `live.html`) are English only and don't load `i18n.js`. Prices are in VND; the shop says "pre-order", never "buy" or "in stock".
+When you change English text on a customer page, update its key in `i18n.js` (`T` for plain strings, `H` for strings with inline tags), or that line stays English in Vietnamese mode. Brand voice kept in English on purpose: LA PLAGE, product, line (Shoreline, Marée) and colour names. The admin pages (`admin.html`, `live.html`) are English only and don't load `i18n.js`. Prices are in VND; the shop says "pre-order", never "buy" or "in stock".

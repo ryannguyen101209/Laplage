@@ -7,22 +7,22 @@
   },
   "categories": [
     {
+      "key": "maree",
+      "name": "Marée",
+      "kind": "Old money",
+      "note": "Seersucker and soft stripes for long lunches and evenings by the sea."
+    },
+    {
       "key": "lagon",
       "name": "Shoreline",
-      "kind": "Beach sport",
-      "note": "Shorts made to move on the sand and in the shallows."
+      "kind": "Swim & sand",
+      "note": "Quick-drying prints for the swim, the sand and the shallows."
     },
     {
       "key": "riva",
       "name": "Soleil",
       "kind": "Swim trunks",
       "note": "For the swim, from the first dip to the last light."
-    },
-    {
-      "key": "maree",
-      "name": "Marée",
-      "kind": "Old money",
-      "note": "Seersucker and quiet stripes for long lunches by the sea."
     }
   ],
   "products": [

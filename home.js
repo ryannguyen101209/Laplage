@@ -443,7 +443,7 @@
       const crumb = e.target.closest('[data-crumb]');
       if (crumb) {
         closePdp();
-        setFilter(crumb.dataset.crumb === 'lagon' || crumb.dataset.crumb === 'maree' ? crumb.dataset.crumb : 'all');
+        setFilter(crumb.dataset.crumb);
         setTimeout(toGrid, 240);
       }
     });
