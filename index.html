@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <script src="i18n.js?v=2"></script>
+  <script src="i18n.js?v=3"></script>
   <title>LA PLAGE · Dressed for golden hour.</title>
   <meta name="description" content="LA PLAGE. Beachwear made by students in Saigon. Few pieces, made well. Drop 001 · Summer.">
   <meta name="theme-color" content="#FFFFFF">
@@ -24,7 +24,7 @@
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600&family=Inter:wght@300;400;500&family=Lora:ital,wght@0,400;0,500;1,400;1,500&family=Cormorant+Garamond:ital,wght@0,300;1,300&display=swap">
   <link rel="stylesheet" href="styles.css?v=67">
   <link rel="stylesheet" href="portal/portal.css?v=56">
-  <link rel="stylesheet" href="home.css?v=1">
+  <link rel="stylesheet" href="home.css?v=2">
   <link rel="preload" as="image" href="assets/img/lookbook/look-01.webp">
   <script>document.documentElement.classList.replace('no-js','js')</script>
 </head>
@@ -38,7 +38,7 @@
     <p class="bar__msg">10% of our profit goes to Saigon Xanh.</p>
   </div>
 
-  <!-- Header: clear over the hero, white once you scroll or open the menu -->
+  <!-- Header: four even columns, clear over the hero, white once you scroll or open the menu -->
   <header class="hdr" data-hdr>
     <div class="hdr__inner">
       <button class="hdr__burger" type="button" aria-label="Menu" aria-expanded="false" aria-controls="mega" data-burger>
@@ -49,26 +49,30 @@
         <span>LA PLAGE</span>
       </a>
       <nav class="hdr__nav" aria-label="Main">
-        <button type="button" class="hdr__link" aria-expanded="false" aria-controls="mega" data-mega-open>Shop</button>
-        <a class="hdr__link" href="#shop">Drop 001</a>
-        <a class="hdr__link" href="colour-guide.html">Colour guide</a>
-        <a class="hdr__link" href="#story">Story</a>
+        <div class="hdr__group">
+          <button type="button" class="hdr__link" aria-expanded="false" aria-controls="mega" data-mega-open>Shop</button>
+          <a class="hdr__link" href="#shop" data-filter-link="all">Drop 001</a>
+        </div>
+        <div class="hdr__group">
+          <a class="hdr__link" href="colour-guide.html">Colour guide</a>
+          <a class="hdr__link" href="#story">Story</a>
+        </div>
       </nav>
-      <div class="hdr__tools">
+      <div class="hdr__end">
         <label class="srch">
           <span class="visually-hidden">Search the shop</span>
           <input type="search" placeholder="Search" autocomplete="off" data-search>
         </label>
-        <!-- i18n.js adds the EN / VI switch into this list -->
-        <nav class="nav__links hdr__lang" aria-label="Language"><ul></ul></nav>
-        <a class="hdr__icon" href="account.html" title="Account">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg>
-          <span class="visually-hidden" data-account-link>Sign in</span>
-        </a>
-        <button class="hdr__icon" type="button" title="Pre-order" data-bag>
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h14l-1 13H6L5 8z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg>
-          <span class="visually-hidden">Pre-order</span>
-        </button>
+        <div class="hdr__tools">
+          <!-- i18n.js adds the EN / VI switch into this list -->
+          <nav class="nav__links hdr__lang" aria-label="Language"><ul></ul></nav>
+          <button class="hdr__icon" type="button" title="Pre-order" data-bag>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h14l-1 13H6L5 8z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg>
+            <span class="visually-hidden">Pre-order</span>
+          </button>
+          <!-- portal/site.js changes this to "Account" once you are signed in -->
+          <a class="signin" href="account.html" data-account-link>Sign in</a>
+        </div>
       </div>
     </div>
 
@@ -76,7 +80,7 @@
     <div class="mega" id="mega" data-mega hidden>
       <div class="mega__inner">
         <ul class="mega__big">
-          <li><a href="#shop" data-filter-link="all">Drop 001</a></li>
+          <li><a href="#shop" data-filter-link="all">Drop 001 <sup class="mega__sup">New</sup></a></li>
           <li><a href="#shop" data-filter-link="lagon">Shoreline</a></li>
           <li><a href="#shop" data-filter-link="maree">Marée</a></li>
           <li><a href="#shop" data-filter-link="bundle">Two for 925.000 ₫ <span class="mega__tag">Offer</span></a></li>
@@ -98,14 +102,15 @@
         <div class="mega__col mega__col--phone">
           <p class="mega__h">House</p>
           <ul>
+            <li><a href="#lookbook">Lookbook</a></li>
             <li><a href="#story">Story</a></li>
             <li><a href="#access">Pre-orders</a></li>
             <li><a href="account.html">My account</a></li>
           </ul>
         </div>
-        <a class="mega__feature" href="#shop" data-filter-link="all">
+        <a class="mega__feature" href="#lookbook">
           <img src="assets/img/lookbook/look-02.webp" alt="" width="1200" height="1500" loading="lazy" decoding="async">
-          <span>Drop 001</span>
+          <span>Lookbook</span>
         </a>
       </div>
     </div>
@@ -114,8 +119,8 @@
 
   <main id="main">
     <!-- Hero: three looks side by side, the line set big across them -->
-    <section class="tri" id="top" aria-labelledby="hero-title">
-      <div class="tri__panels">
+    <section class="tri" id="top" aria-labelledby="hero-title" data-hero>
+      <div class="tri__panels" data-hero-panels>
         <a class="tri__panel" href="#product/lagon-short" aria-label="Lagon Short">
           <img src="assets/img/lookbook/look-01.webp" alt="Lagon Short in blue camo hibiscus resting on a sun lounger beside a bright blue pool" width="1200" height="1500" style="object-position:68% 50%" fetchpriority="high" decoding="async">
         </a>
@@ -126,45 +131,53 @@
           <img src="assets/img/lookbook/look-03.webp" alt="Palmier Short in palm print laid on a surfboard on the sand beside two coconuts" width="1200" height="1500" style="object-position:30% 50%" decoding="async">
         </a>
       </div>
-      <div class="tri__copy">
-        <p class="eyebrow">Drop 001 · Summer · Made in Saigon</p>
-        <h1 class="tri__title hero__title" id="hero-title">Dressed for golden&nbsp;hour.</h1>
-        <div class="pills">
-          <a class="pill" href="#shop">Shop the drop</a>
+      <div class="tri__copy" data-hero-copy>
+        <p class="eyebrow tri__eyebrow">Drop 001 · Summer · Made in Saigon</p>
+        <h1 class="tri__title hero__title" id="hero-title" data-words="load">Dressed for golden&nbsp;hour.</h1>
+        <div class="pills tri__pills">
+          <a class="pill" href="#shop" data-filter-link="all">Shop the drop</a>
           <a class="pill" href="#shop" data-filter-link="bundle">Two for 925.000 ₫</a>
-          <a class="pill" href="colour-guide.html">Colour guide</a>
+          <a class="pill" href="#lookbook">Lookbook</a>
         </div>
       </div>
     </section>
 
     <!-- Lines: four tiles, edge to edge -->
     <section class="tiles" aria-label="Shop by line">
-      <a class="tile" href="#shop" data-filter-link="lagon">
+      <a class="tile" href="#shop" data-filter-link="lagon" data-rv style="--d:0ms">
         <img src="assets/img/products/cutouts/shorts-lagon-patch.webp?v=4" alt="" width="1200" height="1500" loading="lazy" decoding="async">
         <span class="tile__label">Shoreline</span>
       </a>
-      <a class="tile" href="#shop" data-filter-link="maree">
-        <img src="assets/img/products/cutouts/shorts-sable-stripe.webp?v=4" alt="" width="1200" height="1500" loading="lazy" decoding="async">
+      <a class="tile" href="#shop" data-filter-link="maree" data-rv style="--d:70ms">
+        <img src="assets/img/products/cutouts/shorts-maree-clean.webp?v=4" alt="" width="1200" height="1500" loading="lazy" decoding="async">
         <span class="tile__label">Marée</span>
       </a>
-      <a class="tile" href="#shop" data-filter-link="bundle">
+      <a class="tile" href="#shop" data-filter-link="bundle" data-rv style="--d:140ms">
         <img src="assets/img/products/cutouts/shorts-corail-patch.webp?v=4" alt="" width="1200" height="1500" loading="lazy" decoding="async">
         <span class="tile__label">Two for 925.000 ₫</span>
       </a>
-      <a class="tile" href="colour-guide.html">
+      <a class="tile" href="colour-guide.html" data-rv style="--d:210ms">
         <img src="assets/img/products/cutouts/shorts-palmier-patch.webp?v=5" alt="" width="1200" height="1500" loading="lazy" decoding="async">
         <span class="tile__label">Colour guide</span>
       </a>
     </section>
 
-    <!-- Editorial banner -->
-    <section class="banner" aria-labelledby="banner-title">
-      <img class="banner__img" src="assets/hero/beach.jpg" alt="A white sand beach and a wooden boat on turquoise water, seen from above" width="3840" height="2560" loading="lazy" decoding="async">
+    <!-- A slow line of what matters, running across -->
+    <div class="run" aria-hidden="true">
+      <div class="run__track">
+        <span>Drop 001</span><i>✺</i><span>Made in Saigon</span><i>✺</i><span>Few pieces, made well</span><i>✺</i><span>Free shipping in Saigon</span><i>✺</i><span>10% to Saigon Xanh</span><i>✺</i>
+        <span>Drop 001</span><i>✺</i><span>Made in Saigon</span><i>✺</i><span>Few pieces, made well</span><i>✺</i><span>Free shipping in Saigon</span><i>✺</i><span>10% to Saigon Xanh</span><i>✺</i>
+      </div>
+    </div>
+
+    <!-- Editorial banner: the photo settles as you scroll to it -->
+    <section class="banner" aria-labelledby="banner-title" data-banner>
+      <div class="banner__media"><img class="banner__img" src="assets/hero/beach.jpg" alt="A white sand beach and a wooden boat on turquoise water, seen from above" width="3840" height="2560" loading="lazy" decoding="async" data-banner-img></div>
       <div class="banner__copy">
-        <p class="eyebrow">Drop 001 · Summer</p>
-        <h2 class="banner__title" id="banner-title">Few pieces. Made&nbsp;well.</h2>
-        <div class="pills">
-          <a class="pill" href="#shop">Shop now</a>
+        <p class="eyebrow" data-rv>Drop 001 · Summer</p>
+        <h2 class="banner__title" id="banner-title" data-words>Few pieces. Made&nbsp;well.</h2>
+        <div class="pills" data-rv style="--d:160ms">
+          <a class="pill" href="#shop" data-filter-link="all">Shop now</a>
           <a class="pill" href="#story">Our story</a>
         </div>
       </div>
@@ -174,6 +187,14 @@
     <section class="shop" id="shop" aria-labelledby="shop-title">
       <div class="shop__head">
         <h2 class="shop__title" id="shop-title">Drop 001 <span class="shop__sep">|</span> <span data-shop-name>View all</span><sup data-shop-count></sup></h2>
+      </div>
+      <div class="shop__bar">
+        <div class="fchips" role="group" aria-label="Filter the drop">
+          <button type="button" class="fchip" data-filter="all" aria-pressed="true">All pieces</button>
+          <button type="button" class="fchip" data-filter="lagon" aria-pressed="false">Shoreline</button>
+          <button type="button" class="fchip" data-filter="maree" aria-pressed="false">Marée</button>
+          <button type="button" class="fchip" data-filter="bundle" aria-pressed="false">Two for 925.000 ₫</button>
+        </div>
         <label class="shop__sort">
           <span>Sort</span>
           <select data-sort>
@@ -183,28 +204,56 @@
           </select>
         </label>
       </div>
-      <div class="fchips" role="group" aria-label="Filter the drop" data-chips>
-        <button type="button" class="fchip" data-filter="all" aria-pressed="true">All pieces</button>
-        <button type="button" class="fchip" data-filter="lagon" aria-pressed="false">Shoreline</button>
-        <button type="button" class="fchip" data-filter="maree" aria-pressed="false">Marée</button>
-        <button type="button" class="fchip" data-filter="bundle" aria-pressed="false">Two for 925.000 ₫</button>
-      </div>
       <p class="shop__offer" data-bundle-note hidden></p>
       <ul class="grid" data-grid aria-live="polite"><li class="grid__state">Loading the drop…</li></ul>
     </section>
 
+    <!-- Lookbook: pinned, the looks slide past as you scroll -->
+    <section class="lb" id="lookbook" aria-labelledby="look-title" data-look>
+      <div class="lb__pin">
+        <div class="lb__track" data-look-track>
+          <div class="lb__intro">
+            <p class="eyebrow eyebrow--ink">Lookbook</p>
+            <h2 class="lb__title" id="look-title">Days by the <em>sea.</em></h2>
+            <p class="lb__hint" aria-hidden="true">Scroll <span>→</span></p>
+          </div>
+          <figure class="lb__card">
+            <a href="#product/lagon-short"><img src="assets/img/lookbook/look-01.webp" alt="Lagon Short in blue camo hibiscus resting on a sun lounger beside a bright blue pool" width="1200" height="1500" style="object-position:68% 50%" loading="lazy" decoding="async"></a>
+            <figcaption><span>Look 01</span> Lagon Short, Blue Camo Hibiscus</figcaption>
+          </figure>
+          <figure class="lb__card lb__card--low">
+            <a href="#product/corail-patch-short"><img src="assets/img/lookbook/look-02.webp" alt="Corail Short in pink floral hung over a wooden rail at sunset with the sea behind" width="1200" height="1500" loading="lazy" decoding="async"></a>
+            <figcaption><span>Look 02</span> Corail Short, Pink Floral</figcaption>
+          </figure>
+          <figure class="lb__card">
+            <a href="#product/palmier-short"><img src="assets/img/lookbook/look-03.webp" alt="Palmier Short in palm print laid on a surfboard on the sand beside two coconuts" width="1200" height="1500" style="object-position:30% 50%" loading="lazy" decoding="async"></a>
+            <figcaption><span>Look 03</span> Palmier Short, Palm Print</figcaption>
+          </figure>
+          <figure class="lb__card lb__card--low lb__card--print">
+            <a href="colour-guide.html"><img src="assets/img/guide/corail-pattern.webp" alt="" loading="lazy" decoding="async"></a>
+            <figcaption><span>Print</span> Corail, up close</figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- A statement that lights up word by word as you read it -->
+    <section class="say" aria-label="Our promise" data-say>
+      <p class="say__text" data-say-text>Made for the hours between the <em>tide</em> and the <em>evening.</em> Few pieces. Made well. Never rushed.</p>
+    </section>
+
     <!-- Two half banners -->
     <section class="duo" aria-label="More from LA PLAGE">
-      <a class="duo__item" href="colour-guide.html">
-        <img src="assets/img/guide/lagon-pattern.webp" alt="" loading="lazy" decoding="async">
+      <a class="duo__item" href="colour-guide.html" data-rv>
+        <div class="duo__media"><img src="assets/img/guide/lagon-pattern.webp" alt="" loading="lazy" decoding="async" data-drift></div>
         <div class="duo__copy">
           <p class="eyebrow">Colour guide</p>
           <h2 class="duo__title">Every print, up close.</h2>
           <span class="pill">Explore</span>
         </div>
       </a>
-      <a class="duo__item" href="#story">
-        <img src="assets/img/guide/palmier-pattern.webp" alt="" loading="lazy" decoding="async">
+      <a class="duo__item" href="#story" data-rv style="--d:90ms">
+        <div class="duo__media"><img src="assets/img/guide/palmier-pattern.webp" alt="" loading="lazy" decoding="async" data-drift></div>
         <div class="duo__copy">
           <p class="eyebrow">Saigon Xanh</p>
           <h2 class="duo__title">10% of our profit.</h2>
@@ -213,40 +262,40 @@
       </a>
     </section>
 
-    <!-- Where we deliver -->
+    <!-- Where we deliver, laid out like a store list -->
     <section class="ship" aria-labelledby="ship-title">
       <h2 class="visually-hidden" id="ship-title">Where we deliver</h2>
-      <div class="ship__city">
+      <div class="ship__city" data-rv>
         <h3>Ho Chi Minh City</h3>
         <p class="ship__fee">Free shipping</p>
-        <p class="ship__note">Pre-orders join the next production batch.</p>
+        <dl class="ship__rows"><div><dt>Shipping</dt><dd>Free</dd></div><div><dt>Production</dt><dd>Next batch</dd></div></dl>
       </div>
-      <div class="ship__city">
+      <div class="ship__city" data-rv style="--d:80ms">
         <h3>Hanoi</h3>
         <p class="ship__fee" data-fee-other>50.000 ₫ shipping</p>
-        <p class="ship__note">Pre-orders join the next production batch.</p>
+        <dl class="ship__rows"><div><dt>Shipping</dt><dd data-fee-only>50.000 ₫</dd></div><div><dt>Production</dt><dd>Next batch</dd></div></dl>
       </div>
-      <div class="ship__city">
+      <div class="ship__city" data-rv style="--d:160ms">
         <h3>Huế</h3>
         <p class="ship__fee" data-fee-other>50.000 ₫ shipping</p>
-        <p class="ship__note">Pre-orders join the next production batch.</p>
+        <dl class="ship__rows"><div><dt>Shipping</dt><dd data-fee-only>50.000 ₫</dd></div><div><dt>Production</dt><dd>Next batch</dd></div></dl>
       </div>
     </section>
 
     <!-- Story -->
     <section class="ls-story" id="story" aria-labelledby="story-title">
       <div class="ls-story__lead">
-        <p class="eyebrow eyebrow--ink">Why LA PLAGE</p>
-        <h2 class="ls-story__title" id="story-title">One wardrobe for the <em>sand</em> and the <em>sea.</em></h2>
+        <p class="eyebrow eyebrow--ink" data-rv>Why LA PLAGE</p>
+        <h2 class="ls-story__title" id="story-title" data-rv style="--d:80ms">One wardrobe for the <em>sand</em> and the <em>sea.</em></h2>
       </div>
       <div class="ls-story__body">
-        <p>LA PLAGE is beachwear made by a group of students in Saigon. We started it because a day by the sea rarely asks for one outfit: a swim in the morning, a game on the sand, a long lunch in the shade. We wanted clothes that could do all of it, and still feel considered.</p>
-        <p>Our purpose is simple: make a few pieces, make them well, and let them be worn slowly, from the first dip to the last light.</p>
+        <p data-rv>LA PLAGE is beachwear made by a group of students in Saigon. We started it because a day by the sea rarely asks for one outfit: a swim in the morning, a game on the sand, a long lunch in the shade. We wanted clothes that could do all of it, and still feel considered.</p>
+        <p data-rv>Our purpose is simple: make a few pieces, make them well, and let them be worn slowly, from the first dip to the last light.</p>
         <ol class="ls-story__points">
-          <li><span>01</span><h3>Few pieces, made well</h3><p>Each drop is small. We would rather make fewer things and make them properly.</p></li>
-          <li><span>02</span><h3>Sand &amp; sea, both</h3><p>Shoreline to move in, Marée for long lunches. Every line belongs on the beach and in the water.</p></li>
-          <li><span>03</span><h3>Made by students in Saigon</h3><p>Designed between classes, made in Vietnam in limited runs, so each piece stays a little special. Members hear about every drop first.</p></li>
-          <li><span>04</span><h3>10% goes to Saigon Xanh</h3><p>10% of our profit goes to Saigon Xanh.</p></li>
+          <li data-rv><span>01</span><h3>Few pieces, made well</h3><p>Each drop is small. We would rather make fewer things and make them properly.</p></li>
+          <li data-rv style="--d:80ms"><span>02</span><h3>Sand &amp; sea, both</h3><p>Shoreline to move in, Marée for long lunches. Every line belongs on the beach and in the water.</p></li>
+          <li data-rv><span>03</span><h3>Made by students in Saigon</h3><p>Designed between classes, made in Vietnam in limited runs, so each piece stays a little special. Members hear about every drop first.</p></li>
+          <li data-rv style="--d:80ms"><span>04</span><h3>10% goes to Saigon Xanh</h3><p>10% of our profit goes to Saigon Xanh.</p></li>
         </ol>
       </div>
     </section>
@@ -254,9 +303,9 @@
     <!-- Pre-orders: the account form (portal/site.js) -->
     <section class="ls-access" id="access" aria-labelledby="access-title">
       <div class="ls-access__copy">
-        <p class="eyebrow eyebrow--ink">Pre-orders</p>
-        <h2 class="ls-access__title" id="access-title">Pre-orders are open.</h2>
-        <p>Each drop is small. <strong>Pre-orders are open.</strong> Sign in with Google, then choose a piece and pre-order it.</p>
+        <p class="eyebrow eyebrow--ink" data-rv>Pre-orders</p>
+        <h2 class="ls-access__title" id="access-title" data-rv style="--d:80ms">Pre-orders are open.</h2>
+        <p data-rv style="--d:160ms">Each drop is small. <strong>Pre-orders are open.</strong> Sign in with Google, then choose a piece and pre-order it.</p>
       </div>
       <div class="ls-access__auth" data-access-auth><p class="pf-hint">Loading…</p></div>
     </section>
@@ -280,7 +329,8 @@
       <nav class="ft__col" aria-label="Shop">
         <p class="ft__h">Shop</p>
         <ul>
-          <li><a href="#shop">Drop 001</a></li>
+          <li><a href="#shop" data-filter-link="all">Drop 001</a></li>
+          <li><a href="#lookbook">Lookbook</a></li>
           <li><a href="colour-guide.html">Colour guide</a></li>
           <li><a href="#access">Pre-order</a></li>
         </ul>
@@ -304,14 +354,15 @@
       </nav>
     </div>
     <div class="ft__mid">
-      <div class="footer__locale ft__locale"><span>VND</span></div>
+      <p class="ft__h ft__h--inline">Country &amp; language</p>
+      <div class="footer__locale ft__locale"><span>Vietnam · VND</span></div>
       <ul class="ft__social">
-        <li><a href="https://www.instagram.com/laplage.vn/" target="_blank" rel="noopener">Instagram</a></li>
-        <li><a href="mailto:laplage.vn@gmail.com">Email us</a></li>
+        <li><a href="https://www.instagram.com/laplage.vn/" target="_blank" rel="noopener" aria-label="Instagram"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="5" width="14" height="14" rx="4"/><circle cx="12" cy="12" r="3.2"/><circle cx="16.3" cy="7.7" r=".6" fill="currentColor"/></svg></a></li>
+        <li><a href="mailto:laplage.vn@gmail.com" aria-label="Email us"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4.5" y="6.5" width="15" height="11" rx="1.5"/><path d="M5 7.5l7 5.5 7-5.5"/></svg></a></li>
       </ul>
       <p class="ft__copy">&copy; <span data-year>2026</span> LA PLAGE. Made in Vietnam.</p>
     </div>
-    <p class="ft__word" aria-hidden="true">LA PLAGE</p>
+    <p class="ft__word" aria-hidden="true" data-word>LA PLAGE</p>
   </footer>
 
   <!-- Product page: opens over the shop (#product/<handle>) -->
@@ -348,10 +399,14 @@
           </div>
         </div>
       </div>
+      <section class="pdp__more" aria-labelledby="pdp-more-title">
+        <h3 class="pdp__more-title" id="pdp-more-title">You may also like</h3>
+        <ul class="grid grid--more" data-pdp-more></ul>
+      </section>
     </div>
   </div>
 
-  <script src="home.js?v=1" defer></script>
+  <script src="home.js?v=2" defer></script>
   <script src="firebase-config.js?v=64"></script>
   <script type="module" src="portal/site.js?v=68"></script>
 </body>

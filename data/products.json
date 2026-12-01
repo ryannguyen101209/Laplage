@@ -279,6 +279,7 @@
       "cutout": "assets/img/products/cutouts/shorts-maree-clean.webp?v=4"
     },
     {
+      "hidden": true,
       "id": "sable-short",
       "handle": "sable-short",
       "title": "Sable Short",

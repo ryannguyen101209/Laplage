@@ -312,6 +312,7 @@
       ]
     },
     {
+      "hidden": true,
       "key": "sable",
       "name": "Sable",
       "kind": "Wide sand stripe",
