@@ -431,3 +431,13 @@ body.portal.portal--admin { background: #04192A; }
 .mo-paid label { display: inline-flex; gap: 6px; align-items: center; cursor: pointer; }
 .mo-sum { margin: 4px 0 6px; line-height: 1.6; }
 .mo [data-other][hidden] { display: none; }
+
+/* Admin: Drop 002 interest results card (mailing list tab) */
+.pf-interest { margin-bottom: 18px; }
+.pf-interest__k { font-size: 12px; font-weight: 500; text-transform: uppercase; letter-spacing: .14em; margin: 0 0 6px; }
+.pf-interest__n { font-family: var(--head, 'Instrument Serif', serif); font-size: 28px; margin: 0 0 10px; }
+.pf-interest__n strong { font-size: 56px; font-weight: 400; line-height: 1; }
+.pf-interest__n span { font-size: 16px; color: var(--np-ink-soft, #5b6b78); margin-left: 6px; font-family: inherit; }
+.pf-interest__bar { height: 8px; background: #E7E1D3; border-radius: 99px; overflow: hidden; margin-bottom: 12px; }
+.pf-interest__bar i { display: block; height: 100%; background: var(--np-ink, #0B2C47); border-radius: 99px; }
+.pf-interest__f { display: flex; gap: 8px; align-items: center; font-size: 14px; margin-top: 8px; }
