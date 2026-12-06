@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <script src="i18n.js?v=9"></script>
+  <script src="i18n.js?v=10"></script>
   <title>Drop 002 interest list · LA PLAGE</title>
   <meta name="description" content="Would you buy the Dusk and Dune manta hoodie? Tell us, and we will email you when it drops.">
   <meta name="theme-color" content="#FFFFFF">
@@ -25,7 +25,7 @@
   <link rel="stylesheet" href="styles.css?v=67">
   <link rel="stylesheet" href="portal/portal.css?v=56">
   <link rel="stylesheet" href="home.css?v=9">
-  <link rel="stylesheet" href="interest.css?v=1">
+  <link rel="stylesheet" href="interest.css?v=2">
   <script>document.documentElement.classList.replace('no-js','js')</script>
 </head>
 <body class="home page-shop page-interest">
@@ -119,36 +119,46 @@
 
   <main id="main" class="shop-main">
     <section class="int" aria-labelledby="int-title" data-interest>
-      <figure class="int__pic">
-        <img src="assets/img/drop002/manta-hoodies.jpg" alt="Three LA PLAGE manta hoodies on a rail: cream with red embroidery, navy, and cream with teal" width="1122" height="1000" decoding="async">
-      </figure>
+      <div class="int__wrap">
+        <div class="int__body">
+          <p class="int__eyebrow">Drop 002 &middot; Dusk and Dune</p>
+          <h1 class="int__title" id="int-title">Would you buy one?</h1>
+          <p class="int__sub">The manta hoodie, in three colours. Tell us if you want one and we will email you the moment pre-orders open.</p>
 
-      <div class="int__body">
-        <p class="int__eyebrow">Drop 002 &middot; Dusk and Dune</p>
-        <h1 class="int__title" id="int-title">Would you buy one?</h1>
-        <p class="int__sub">The manta hoodie. 850.000 &#8363;. Pre-order only.</p>
+          <div class="int__choices" role="group" aria-label="Would you buy one?" data-int-choices>
+            <button type="button" class="int__choice" aria-pressed="false" data-choice="yes">Yes</button>
+            <button type="button" class="int__choice" aria-pressed="false" data-choice="no">No</button>
+          </div>
 
-        <div class="int__choices" role="group" aria-label="Would you buy one?" data-int-choices>
-          <button type="button" class="int__choice" aria-pressed="false" data-choice="yes">Yes</button>
-          <button type="button" class="int__choice" aria-pressed="false" data-choice="no">No</button>
+          <form class="int__form" novalidate hidden data-int-form>
+            <label class="int__label" for="int-email">Your email</label>
+            <input class="int__input" id="int-email" type="email" inputmode="email" autocomplete="email" placeholder="you@email.com" required>
+            <label class="ft__consent int__consent"><input type="checkbox" name="consent"> I agree to receive emails from LA PLAGE. Every email has an unsubscribe link.</label>
+            <input type="text" name="company" tabindex="-1" autocomplete="off" class="visually-hidden" aria-hidden="true">
+            <button class="int__go" type="submit">Notify me when it drops</button>
+            <p class="int__status" role="status" data-int-status></p>
+          </form>
+
+          <div class="int__done" hidden data-int-done role="status">
+            <h2 class="int__done-title" data-int-done-title></h2>
+            <p data-int-done-text></p>
+            <p class="int__cash" data-int-cash hidden>50k cash back when you send feedback photos and post them on your story.</p>
+          </div>
         </div>
 
-        <form class="int__form" novalidate hidden data-int-form>
-          <label class="int__label" for="int-email">Your email</label>
-          <input class="int__input" id="int-email" type="email" inputmode="email" autocomplete="email" placeholder="you@email.com" required>
-          <p class="int__help">We will only use it to tell you when the hoodie drops.</p>
-          <label class="ft__consent int__consent"><input type="checkbox" name="consent"> I agree to receive emails from LA PLAGE. Every email has an unsubscribe link.</label>
-          <input type="text" name="company" tabindex="-1" autocomplete="off" class="visually-hidden" aria-hidden="true">
-          <button class="int__go" type="submit">Notify me when it drops</button>
-          <p class="int__status" role="status" data-int-status></p>
-        </form>
-
-        <div class="int__done" hidden data-int-done role="status">
-          <h2 class="int__done-title" data-int-done-title></h2>
-          <p data-int-done-text></p>
-          <p class="int__cash" data-int-cash hidden>50k cash back when you send feedback photos and post them on your story.</p>
+        <div class="int__stage" aria-label="The manta hoodie in navy, cream with red, and cream with teal">
+          <figure class="int__hood int__hood--l"><img src="assets/img/drop002/manta-red.webp" alt="Cream manta hoodie with red embroidery" width="675" height="760" decoding="async"><figcaption>Cream &middot; red</figcaption></figure>
+          <figure class="int__hood int__hood--c"><img src="assets/img/drop002/manta-navy.webp" alt="Navy manta hoodie with cream embroidery" width="672" height="760" decoding="async"><figcaption>Navy &middot; cream</figcaption></figure>
+          <figure class="int__hood int__hood--r"><img src="assets/img/drop002/manta-teal.webp" alt="Cream manta hoodie with teal embroidery" width="688" height="760" decoding="async"><figcaption>Cream &middot; teal</figcaption></figure>
         </div>
       </div>
+
+      <dl class="int__facts">
+        <div><dt>Price</dt><dd>850.000 &#8363;</dd></div>
+        <div><dt>How it works</dt><dd>Pre-order only</dd></div>
+        <div><dt>Giving back</dt><dd>10% of profit to Sài Gòn Xanh</dd></div>
+        <div><dt>Cash back</dt><dd>50k for feedback photos and a story post</dd></div>
+      </dl>
     </section>
   </main>
 
