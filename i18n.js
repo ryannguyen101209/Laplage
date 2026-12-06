@@ -509,7 +509,7 @@
     'How it works': 'Cách mua',
     'Pre-order only': 'Chỉ đặt trước',
     'Giving back': 'Đóng góp',
-    '10% of profit to Sài Gòn Xanh': '10% lợi nhuận cho Sài Gòn Xanh',
+    '10% of profit to non-profit organizations that help the environment': '10% lợi nhuận cho các tổ chức phi lợi nhuận bảo vệ môi trường',
     'Cash back': 'Hoàn tiền',
     '50k for feedback photos and a story post': '50k khi gửi ảnh phản hồi và đăng story',
     'Yes': 'Có',
