@@ -143,6 +143,17 @@ service cloud.firestore {
       allow delete: if isAdmin();
     }
 
+    // ---- Drop 002 interest: anonymous "No" answers (a "Yes" is a subscribers record with source hoodie-interest) ----
+    match /interest/{token} {
+      allow list, get: if isAdmin();
+      allow create: if token.matches('^[a-f0-9]{32,64}$')
+        && request.resource.data.keys().hasOnly(['answer', 'createdAt'])
+        && request.resource.data.answer == 'no'
+        && request.resource.data.createdAt == request.time;
+      allow update: if false;
+      allow delete: if isAdmin();
+    }
+
     // ---- contact messages ----
     // One document per conversation, stored under a long random token (the customer's private link to the thread).
     // Customers can create a conversation and append their own messages; only admins can list, answer, close or delete.

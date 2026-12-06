@@ -1,6 +1,6 @@
 /* LA PLAGE · Drop 002 interest page (/interest). "Yes" collects an email for the mailing list
    (collection "subscribers", source "hoodie-interest"), so it shows up in the admin panel's mailing list.
-   "No" just says thank you; nothing is stored. */
+   "No" is counted anonymously (collection "interest", no email). */
 const $ = (s) => document.querySelector(s);
 const T = (s) => (window.LaPlageT ? window.LaPlageT(s) : s);
 const root = $('[data-interest]');
@@ -22,7 +22,7 @@ if (root) {
     const yes = b.dataset.choice === 'yes';
     choices.forEach((c) => c.setAttribute('aria-pressed', String(c === b)));
     status.textContent = ''; status.classList.remove('is-error');
-    if (yes) { form.hidden = false; input.focus({ preventScroll: true }); } else { form.hidden = true; finish(false); }
+    if (yes) { form.hidden = false; input.focus({ preventScroll: true }); } else { form.hidden = true; finish(false); import('./mailing.js').then((m) => m.recordNo()).catch(() => {}); }
   }));
 
   form.addEventListener('submit', async (e) => {

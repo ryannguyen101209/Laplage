@@ -29,3 +29,9 @@ export const readSubscriber = async (token) => {
   return snap.exists() ? snap.data() : null;
 };
 export const setStatus = (token, status) => updateDoc(doc(db, 'subscribers', token), { status, updatedAt: serverTimestamp() });
+
+/* Drop 002 interest page: an anonymous "No" (no email is kept). */
+export async function recordNo() {
+  if (!isConfigured || !db) return;
+  await setDoc(doc(db, 'interest', newToken()), { answer: 'no', createdAt: serverTimestamp() });
+}
