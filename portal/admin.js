@@ -537,9 +537,25 @@ function currentSubs() {
 }
 const activeSubs = () => currentSubs().filter((x) => x.status === 'subscribed');
 
+const INTEREST_GOAL = 80;
+let mailOnlyInterest = false;
 function drawMailing(panel) {
-  const all = currentSubs(), active = all.filter((x) => x.status === 'subscribed');
+  const everyone = currentSubs();
+  // Drop 002 hoodie interest: anyone who answered "Yes" on /interest (source hoodie-interest) and is still subscribed
+  const yesEmails = new Set(subs.filter((x) => x.source === 'hoodie-interest').map((x) => String(x.email || '').toLowerCase()));
+  const isYes = (x) => yesEmails.has(String(x.email || '').toLowerCase());
+  const yes = everyone.filter((x) => isYes(x) && x.status === 'subscribed');
+  const week = yes.filter((x) => ts(x.createdAt) >= Date.now() / 1000 - 7 * 86400).length;
+  const pct = Math.min(100, Math.round((yes.length / INTEREST_GOAL) * 100));
+  const all = mailOnlyInterest ? everyone.filter(isYes) : everyone, active = all.filter((x) => x.status === 'subscribed');
   panel.innerHTML = `<div data-m>
+    <div class="pf-card pf-interest">
+      <p class="pf-interest__k">Drop 002 interest · manta hoodie</p>
+      <p class="pf-interest__n"><strong>${yes.length}</strong> yes <span>of ${INTEREST_GOAL} goal</span></p>
+      <div class="pf-interest__bar" role="progressbar" aria-valuemin="0" aria-valuemax="${INTEREST_GOAL}" aria-valuenow="${yes.length}"><i style="width:${pct}%"></i></div>
+      <p class="pf-lead">${week} in the last 7 days. Only "Yes" answers are saved (with an email); "No" answers are not recorded. Collected on laplage.store/interest.</p>
+      <label class="pf-interest__f"><input type="checkbox" data-only-interest${mailOnlyInterest ? ' checked' : ''}> Show only hoodie interest in the list below</label>
+    </div>
     <div class="pf-toolbar">
       <p class="pf-lead pf-grow">${active.length} subscribed · ${all.length - active.length} unsubscribed. Only email people who are listed as <strong>subscribed</strong>, and keep the unsubscribe link in every message (the CSV has each person's link).</p>
       <button type="button" class="btn-outline pf-export" data-copy>Copy subscribed emails</button>
@@ -556,6 +572,7 @@ function drawMailing(panel) {
           <button type="button" class="ui-btn link pf-danger" data-del="${esc(x.id)}">Delete</button></td>
       </tr>`).join('')}</tbody></table>` : '<p class="pf-state">No one has joined the list yet. If you expected sign-ups, check that the new firestore.rules (mailing list section) are published.</p>'}</div>`;
   const m = panel.querySelector('[data-m]');
+  panel.querySelector('[data-only-interest]').addEventListener('change', (e) => { mailOnlyInterest = e.target.checked; drawMailing(panel); });
   panel.querySelector('[data-copy]').addEventListener('click', async (e) => {
     try { await navigator.clipboard.writeText(active.map((x) => x.email).join(', ')); e.target.textContent = 'Copied'; }
     catch (err) { prompt('Copy these addresses:', active.map((x) => x.email).join(', ')); }
