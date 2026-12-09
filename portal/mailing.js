@@ -30,8 +30,8 @@ export const readSubscriber = async (token) => {
 };
 export const setStatus = (token, status) => updateDoc(doc(db, 'subscribers', token), { status, updatedAt: serverTimestamp() });
 
-/* Drop 002 interest page: an anonymous "No" (no email is kept). */
-export async function recordNo() {
-  if (!isConfigured || !db) return;
-  await setDoc(doc(db, 'interest', newToken()), { answer: 'no', createdAt: serverTimestamp() });
+/* Drop 002 interest page: an anonymous "yes" or "no" (no email is kept). */
+export async function recordAnswer(answer) {
+  if (!isConfigured || !db) throw new Error('unavailable');
+  await setDoc(doc(db, 'interest', newToken()), { answer, createdAt: serverTimestamp() });
 }

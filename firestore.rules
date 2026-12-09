@@ -143,12 +143,12 @@ service cloud.firestore {
       allow delete: if isAdmin();
     }
 
-    // ---- Drop 002 interest: anonymous "No" answers (a "Yes" is a subscribers record with source hoodie-interest) ----
+    // ---- Drop 002 interest: anonymous Yes/No answers (an email, if given, is a separate subscribers record) ----
     match /interest/{token} {
       allow list, get: if isAdmin();
       allow create: if token.matches('^[a-f0-9]{32,64}$')
         && request.resource.data.keys().hasOnly(['answer', 'createdAt'])
-        && request.resource.data.answer == 'no'
+        && request.resource.data.answer in ['yes', 'no']
         && request.resource.data.createdAt == request.time;
       allow update: if false;
       allow delete: if isAdmin();

@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <script src="i18n.js?v=11"></script>
+  <script src="i18n.js?v=12"></script>
   <title>Drop 002 interest list · LA PLAGE</title>
   <meta name="description" content="Would you buy the Dusk and Dune manta hoodie? Tell us, and we will email you when it drops.">
   <meta name="theme-color" content="#FFFFFF">
@@ -123,7 +123,7 @@
         <div class="int__body">
           <p class="int__eyebrow">Drop 002 &middot; Dusk and Dune</p>
           <h1 class="int__title" id="int-title">Would you buy one?</h1>
-          <p class="int__sub">The manta hoodie, in three colours. Tell us if you want one and we will email you the moment pre-orders open.</p>
+          <p class="int__sub">The manta hoodie, in three colours. Tell us if you want one. Leave your email if you would like to hear when pre-orders open.</p>
 
           <div class="int__choices" role="group" aria-label="Would you buy one?" data-int-choices>
             <button type="button" class="int__choice" aria-pressed="false" data-choice="yes">Yes</button>
@@ -131,11 +131,11 @@
           </div>
 
           <form class="int__form" novalidate hidden data-int-form>
-            <label class="int__label" for="int-email">Your email</label>
-            <input class="int__input" id="int-email" type="email" inputmode="email" autocomplete="email" placeholder="you@email.com" required>
+            <label class="int__label" for="int-email">Your email (optional)</label>
+            <input class="int__input" id="int-email" type="email" inputmode="email" autocomplete="email" placeholder="you@email.com">
             <label class="ft__consent int__consent"><input type="checkbox" name="consent"> I agree to receive emails from LA PLAGE. Every email has an unsubscribe link.</label>
             <input type="text" name="company" tabindex="-1" autocomplete="off" class="visually-hidden" aria-hidden="true">
-            <button class="int__go" type="submit">Notify me when it drops</button>
+            <button class="int__go" type="submit">Done</button>
             <p class="int__status" role="status" data-int-status></p>
           </form>
 
@@ -219,6 +219,6 @@
   <script src="home.js?v=9" defer></script>
   <script src="firebase-config.js?v=64"></script>
   <script type="module" src="portal/site.js?v=68"></script>
-  <script type="module" src="portal/interest.js?v=2"></script>
+  <script type="module" src="portal/interest.js?v=3"></script>
 </body>
 </html>
