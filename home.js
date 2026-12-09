@@ -275,6 +275,10 @@
   };
 
   /* ================= shop grid ================= */
+  // "stock" in products.json: 0 = sold out, a number = that many left, missing = no limit
+  const soldOut = (p) => p.stock === 0;
+  const stockNote = (p) => (soldOut(p) ? T('Sold out') : p.stock > 0 ? T(`${p.stock} left`) : '');
+
   const card = (p, i, reveal = true) => {
     const look = LOOK[p.id] || (p.imageHover && p.imageHover.src);   // a styled photo, or the back of the piece
     const second = look
@@ -284,14 +288,14 @@
       <li class="pcard"${reveal ? ` data-rv style="--d:${(i % 4) * 70}ms"` : ''}>
         <div class="pcard__frame">
           <a class="pcard__media" href="#product/${esc(p.handle)}" aria-label="${esc(p.title)}, ${esc((p.color || {}).name || '')}, ${esc(vnd.format(p.price))}">
-            ${eligible(p) ? `<span class="pcard__badge">${esc(T('Two for 925.000 ₫'))}</span>` : ''}
+            ${stockNote(p) ? `<span class="pcard__badge">${esc(stockNote(p))}</span>` : eligible(p) ? `<span class="pcard__badge">${esc(T('Two for 925.000 ₫'))}</span>` : ''}
             <img class="pcard__a" src="${esc(p.image.src)}" alt="${esc(p.image.alt || p.title)}" width="1200" height="1500" loading="lazy" decoding="async">
             ${second}
           </a>
-          <div class="pcard__sizes" aria-label="${esc(T('Quick pre-order'))}: ${esc(p.title)}">
+          ${soldOut(p) ? '' : `<div class="pcard__sizes" aria-label="${esc(T('Quick pre-order'))}: ${esc(p.title)}">
             ${(p.sizes || []).map((s) => `<button type="button" data-quick="${esc(p.id)}" data-size="${esc(s)}" aria-label="${esc(T('Pre-order'))} ${esc(p.title)}, ${esc(s)}">${esc(s)}</button>`).join('')}
             <small>${esc(T('Quick pre-order'))}</small>
-          </div>
+          </div>`}
         </div>
         <a class="pcard__meta" href="#product/${esc(p.handle)}" tabindex="-1" aria-hidden="true">
           <span class="pcard__name">${esc(p.title)} <span class="pcard__line">· ${esc((p.color || {}).name || lineName(p))}</span></span>
@@ -320,7 +324,7 @@
   const quick = (e) => {
     const b = e.target.closest('[data-quick]'); if (!b) return false;
     const p = products.find((x) => x.id === b.dataset.quick);
-    preorder(p, b.dataset.size, (p.color || {}).name || '');
+    if (!soldOut(p)) preorder(p, b.dataset.size, (p.color || {}).name || '');
     return true;
   };
   if (isShop) grid.addEventListener('click', quick);
@@ -367,7 +371,10 @@
       $('[data-pdp-color]').textContent = (p.color || {}).name || '';
       $('[data-pdp-swatches]').innerHTML = p.color && p.color.hex ? `<span style="background:${esc(p.color.hex)}" title="${esc(p.color.name)}"></span>` : '';
       $('[data-pdp-sizes]').innerHTML = (p.sizes || []).map((s) => `<button type="button" role="radio" aria-checked="false" data-size="${esc(s)}">${esc(s)}</button>`).join('');
-      $('[data-pdp-hint]').textContent = '';
+      $('[data-pdp-hint]').textContent = stockNote(p);
+      const cta = $('[data-pdp-cta]');
+      cta.disabled = soldOut(p);
+      cta.textContent = T(soldOut(p) ? 'Sold out' : 'Pre-order');
       const offer = $('[data-pdp-offer]');
       offer.hidden = !eligible(p);
       if (eligible(p)) offer.textContent = data.bundle.label;
@@ -428,7 +435,7 @@
       if (sz) {
         size = sz.dataset.size;
         $$('[data-pdp-sizes] [data-size]').forEach((b) => b.setAttribute('aria-checked', String(b === sz)));
-        $('[data-pdp-hint]').textContent = '';
+        $('[data-pdp-hint]').textContent = stockNote(products[current]);
         return;
       }
       const th = e.target.closest('[data-shot]');
@@ -453,7 +460,7 @@
       b.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'center' });
     });
     $('[data-pdp-cta]').addEventListener('click', () => {
-      const p = products[current]; if (!p) return;
+      const p = products[current]; if (!p || soldOut(p)) return;
       if (!size) { $('[data-pdp-hint]').textContent = T('Please choose a size.'); $('[data-pdp-sizes] button')?.focus(); return; }
       preorder(p, size, (p.color || {}).name || '');
     });

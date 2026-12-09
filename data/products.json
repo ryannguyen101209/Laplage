@@ -184,6 +184,7 @@
     },
     {
       "id": "lagon-short",
+      "stock": 2,
       "handle": "lagon-short",
       "title": "Lagon Short",
       "price": 500000,
@@ -216,6 +217,7 @@
     },
     {
       "id": "corail-patch-short",
+      "stock": 1,
       "handle": "corail-patch-short",
       "title": "Corail Short",
       "price": 500000,
@@ -248,6 +250,7 @@
     },
     {
       "id": "maree-short",
+      "stock": 0,
       "handle": "maree-short",
       "title": "Marée Short",
       "price": 600000,
@@ -346,6 +349,7 @@
     },
     {
       "id": "palmier-short",
+      "stock": 0,
       "handle": "palmier-short",
       "title": "Palmier Short",
       "price": 500000,
@@ -378,6 +382,7 @@
     },
     {
       "id": "esprit-cotier-tee",
+      "hidden": true,
       "handle": "esprit-cotier-tee",
       "title": "L'Esprit Côtier Tee",
       "price": 500000,
