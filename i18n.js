@@ -551,7 +551,7 @@
     'Ho Chi Minh City: free shipping.': 'TP. Hồ Chí Minh: miễn phí giao hàng.',
     'Hanoi and Huế': 'Hà Nội và Huế',
     'Pre-orders join the next production batch. We confirm each one personally and arrange payment with you directly.': 'Đơn đặt trước sẽ vào đợt sản xuất tiếp theo. Chúng tôi xác nhận từng đơn và trao đổi thanh toán trực tiếp với bạn.',
-    'Hoodies · Drop 002': 'Hoodie · Drop 002',
+    'Drop 002 interest list': 'Danh sách quan tâm Drop 002',
     'Sold out': 'Hết hàng',
     '1 left': 'Còn 1',
     '2 left': 'Còn 2',
