@@ -85,18 +85,23 @@ if (isConfigured) {
 
   const body = () => overlay.querySelector('[data-pf-body]');
 
+  // "stock" in products.json: 0 = sold out (not offered), a number = the most one order can take
+  const buyable = () => products.filter((p) => p.stock !== 0);
+  const maxQty = (id) => { const p = products.find((x) => x.id === id) || {}; return p.stock > 0 ? Math.min(5, p.stock) : 5; };
+  const newItem = () => { const p = buyable()[0]; return { productId: p.id, size: (p.sizes || ['M'])[1] || 'M', qty: 1 }; };
+
   // pieces made in more than one colour list them in "colors"
   const colorsOf = (id) => ((products.find((p) => p.id === id) || {}).colors || []);
   const itemRow = (it, k) => `
     <div class="pf-item" data-item="${k}">
       <label class="pf-field pf-field--grow"><span>Piece</span>
-        <select name="product">${products.map((p) => `<option value="${esc(p.id)}"${p.id === it.productId ? ' selected' : ''}>${esc(p.title)} · ${esc(fmtVND(p.price))}</option>`).join('')}</select></label>
+        <select name="product">${buyable().map((p) => `<option value="${esc(p.id)}"${p.id === it.productId ? ' selected' : ''}>${esc(p.title)} · ${esc(fmtVND(p.price))}</option>`).join('')}</select></label>
       ${colorsOf(it.productId).length > 1 ? `<label class="pf-field"><span>Colour</span>
         <select name="color">${colorsOf(it.productId).map((c) => `<option${c.name === it.color ? ' selected' : ''}>${esc(c.name)}</option>`).join('')}</select></label>` : ''}
       <label class="pf-field"><span>Size</span>
         <select name="size">${((products.find((p) => p.id === it.productId) || products[0] || {}).sizes || ['M']).map((s) => `<option${s === it.size ? ' selected' : ''}>${esc(s)}</option>`).join('')}</select></label>
       <label class="pf-field pf-field--qty"><span>Qty</span>
-        <select name="qty">${[1, 2, 3, 4, 5].map((q) => `<option${q === it.qty ? ' selected' : ''}>${q}</option>`).join('')}</select></label>
+        <select name="qty">${[1, 2, 3, 4, 5].slice(0, maxQty(it.productId)).map((q) => `<option${q === it.qty ? ' selected' : ''}>${q}</option>`).join('')}</select></label>
       ${k > 0 ? '<button type="button" class="pf-remove ui-btn link" data-remove aria-label="Remove this piece">Remove</button>' : ''}
     </div>`;
 
@@ -126,7 +131,10 @@ if (isConfigured) {
       return;
     }
     if (!products.length) { body().innerHTML = '<p class="pf-state">The pieces could not be loaded. Please refresh and try again.</p>'; return; }
-    if (!items.length) items = [pending || { productId: products[0].id, size: (products[0].sizes || ['M'])[1] || 'M', qty: 1 }];
+    if (!buyable().length) { body().innerHTML = '<p class="pf-state">Everything is sold out right now.</p>'; return; }
+    const canBuy = (it) => it && buyable().some((p) => p.id === it.productId);
+    items = items.filter(canBuy);
+    if (!items.length) items = [canBuy(pending) ? pending : newItem()];
     const a = profile.address || {};
     const { subtotal, discount, total } = totals();
     body().innerHTML = `
@@ -197,7 +205,7 @@ if (isConfigured) {
     citySel.addEventListener('change', () => { city = citySel.value; refreshSums(); });
     list.addEventListener('change', (e) => {
       readItems();
-      if (e.target.name === 'product') { list.innerHTML = items.map(itemRow).join(''); }
+      if (e.target.name === 'product') { items.forEach((it) => { it.qty = Math.min(it.qty, maxQty(it.productId)); }); list.innerHTML = items.map(itemRow).join(''); }
       refreshSums();
     });
     list.addEventListener('click', (e) => {
@@ -208,7 +216,7 @@ if (isConfigured) {
     form.querySelector('[data-add]').addEventListener('click', () => {
       readItems();
       if (items.length >= 10) return;
-      items.push({ productId: products[0].id, size: (products[0].sizes || ['M'])[1] || 'M', qty: 1 });
+      items.push(newItem());
       list.innerHTML = items.map(itemRow).join(''); refreshSums();
     });
     form.addEventListener('submit', submit);
@@ -234,6 +242,9 @@ if (isConfigured) {
     if (!CITIES.some(([v]) => v === data.address.city)) { err.textContent = 'Please choose Saigon, Hanoi or Huế.'; return; }
     // districts were abolished in July 2025, so only street, ward and city are required
     if (!data.address.street || !data.address.ward || !data.address.city) { err.textContent = 'Please complete the street, ward and city.'; return; }
+    // the same piece on two rows counts together against what is left
+    const over = buyable().find((p) => p.stock > 0 && items.filter((it) => it.productId === p.id).reduce((n, it) => n + it.qty, 0) > p.stock);
+    if (over) { err.textContent = `Only ${over.stock} left of the ${over.title}.`; return; }
     const lines = items.map((it) => {
       const p = products.find((x) => x.id === it.productId);
       const color = (p.colors || []).some((c) => c.name === it.color) ? it.color : p.color.name;
