@@ -1,6 +1,7 @@
-/* LA PLAGE · Drop 002 interest page (/interest). "Yes" collects an email for the mailing list
-   (collection "subscribers", source "hoodie-interest"), so it shows up in the admin panel's mailing list.
-   "No" is counted anonymously (collection "interest", no email). */
+/* LA PLAGE · Drop 002 interest page (/interest). Every Yes or No is counted anonymously the moment it is tapped
+   (collection "interest"). After a Yes, an email is optional (collection "subscribers"). Its source is
+   "hoodie-interest-tap" when the tap was already counted, so the admin panel does not count it twice,
+   and "hoodie-interest" when it was not, so that Yes is still counted. */
 const $ = (s) => document.querySelector(s);
 const T = (s) => (window.LaPlageT ? window.LaPlageT(s) : s);
 const root = $('[data-interest]');
@@ -10,11 +11,14 @@ if (root) {
   const input = $('#int-email');
   const fail = (msg, el) => { status.classList.add('is-error'); status.textContent = T(msg); if (el) el.focus(); };
 
-  const finish = (yes) => {
+  let counted = Promise.resolve(false);   // true once the anonymous answer is saved
+  const record = (answer) => import('./mailing.js').then((m) => m.recordAnswer(answer)).then(() => true, () => false);
+
+  const finish = (yes, withEmail) => {
     $('[data-int-choices]').hidden = true; form.hidden = true;
-    $('[data-int-done-title]').textContent = T(yes ? 'You are in.' : 'Thank you.');
-    $('[data-int-done-text]').textContent = T(yes ? 'We will email you the moment it drops. Every email has an unsubscribe link.' : 'Thanks for letting us know.');
+    $('[data-int-done-text]').textContent = T(!yes ? 'Thanks for letting us know.' : withEmail ? 'We will email you the moment it drops. Every email has an unsubscribe link.' : 'Your yes is counted.');
     $('[data-int-cash]').hidden = !yes;
+    $('[data-int-done-title]').textContent = T(yes && withEmail ? 'You are in.' : 'Thank you.');
     done.hidden = false;
   };
 
@@ -22,21 +26,30 @@ if (root) {
     const yes = b.dataset.choice === 'yes';
     choices.forEach((c) => c.setAttribute('aria-pressed', String(c === b)));
     status.textContent = ''; status.classList.remove('is-error');
-    if (yes) { form.hidden = false; input.focus({ preventScroll: true }); } else { form.hidden = true; finish(false); import('./mailing.js').then((m) => m.recordNo()).catch(() => {}); }
+    counted = record(b.dataset.choice);
+    // after a Yes the buttons go away, so one visit is one answer
+    if (yes) { $('[data-int-choices]').hidden = true; form.hidden = false; input.focus({ preventScroll: true }); } else { finish(false); }
   }));
 
   form.addEventListener('submit', async (e) => {
     e.preventDefault();
-    const ok = input.value.trim() && input.checkValidity();
+    if (!input.value.trim()) {   // no email: the Yes still counts
+      btn.disabled = true; status.classList.remove('is-error'); status.textContent = T('One moment…');
+      if (!(await counted)) counted = record('yes');
+      if (await counted) { finish(true, false); return; }
+      fail('We could not save your answer. Please check your connection and try again.');
+      btn.disabled = false; return;
+    }
+    const ok = input.checkValidity();
     input.setAttribute('aria-invalid', String(!ok));
     if (!ok) { fail('Please enter a valid email address.', input); return; }
     if (!form.elements.consent.checked) { fail('Please tick the box so we know you want our emails.', form.elements.consent); return; }
-    if (form.elements.company.value) { finish(true); return; }   // a bot filled the hidden field
+    if (form.elements.company.value) { finish(true, true); return; }   // a bot filled the hidden field
     btn.disabled = true; status.classList.remove('is-error'); status.textContent = T('One moment…');
     try {
       const { subscribe } = await import('./mailing.js');
-      await subscribe(input.value, 'hoodie-interest');
-      finish(true);
+      await subscribe(input.value, (await counted) ? 'hoodie-interest-tap' : 'hoodie-interest');
+      finish(true, true);
     } catch (err) {
       fail('We could not save your sign-up. Please check your connection and try again.');
       btn.disabled = false;

@@ -541,15 +541,22 @@ const activeSubs = () => currentSubs().filter((x) => x.status === 'subscribed');
 const INTEREST_GOAL = 80;
 function interestCard() {
   const everyone = currentSubs();
-  // "Yes" = signed up on /interest (source hoodie-interest) and still subscribed
-  const yesEmails = new Set(subs.filter((x) => x.source === 'hoodie-interest').map((x) => String(x.email || '').toLowerCase()));
+  // emails left on /interest, still subscribed ("-tap" ones already have an anonymous yes counted)
+  const key = (x) => String(x.email || '').toLowerCase();
+  const yesEmails = new Set(subs.filter((x) => /^hoodie-interest(-tap)?$/.test(x.source)).map(key));
   const yes = everyone.filter((x) => yesEmails.has(String(x.email || '').toLowerCase()) && x.status === 'subscribed');
   const weekAgo = Date.now() / 1000 - 7 * 86400;
-  const yesWeek = yes.filter((x) => ts(x.createdAt) >= weekAgo).length;
-  const noKnown = Array.isArray(noAnswers), no = noKnown ? noAnswers.length : 0;
-  const noWeek = noKnown ? noAnswers.filter((x) => ts(x.createdAt) >= weekAgo).length : 0;
-  const total = yes.length + no, yesPct = total ? Math.round((yes.length / total) * 100) : 0;
-  const goalPct = Math.min(100, Math.round((yes.length / INTEREST_GOAL) * 100));
+  const recent = (x) => ts(x.createdAt) >= weekAgo;
+  const noKnown = Array.isArray(noAnswers), answers = noKnown ? noAnswers : [];
+  const taps = answers.filter((x) => x.answer === 'yes'), noes = answers.filter((x) => x.answer !== 'yes');
+  // yes answers = anonymous taps, plus emails whose tap was never counted (including every earlier sign-up)
+  const tapped = new Set(subs.filter((x) => x.source === 'hoodie-interest-tap').map(key));
+  const uncounted = yes.filter((x) => !tapped.has(key(x)));
+  const yesCount = taps.length + uncounted.length, no = noes.length;
+  const yesWeek = taps.filter(recent).length + uncounted.filter(recent).length;
+  const noWeek = noes.filter(recent).length;
+  const total = yesCount + no, yesPct = total ? Math.round((yesCount / total) * 100) : 0;
+  const goalPct = Math.min(100, Math.round((yesCount / INTEREST_GOAL) * 100));
   return `<section class="pf-card pf-int" aria-label="Drop 002 interest results">
     <header class="pf-int__head">
       <h3>Drop 002 interest · manta hoodie</h3>
@@ -558,16 +565,16 @@ function interestCard() {
     <div class="pf-int__cols">
       <div class="pf-int__col pf-int__col--yes">
         <p class="pf-int__label">Yes</p>
-        <p class="pf-int__big">${yes.length}</p>
-        <p class="pf-int__meta">${yesWeek} in the last 7 days · goal ${INTEREST_GOAL}</p>
-        <div class="pf-int__bar" role="progressbar" aria-valuemin="0" aria-valuemax="${INTEREST_GOAL}" aria-valuenow="${yes.length}"><i style="width:${goalPct}%"></i></div>
-        ${yes.length ? `<ul class="pf-int__list">${yes.map((x) => `<li><span>${esc(x.email)}</span><time>${esc(fmtDate(x.createdAt))}</time></li>`).join('')}</ul>` : '<p class="pf-int__empty">No yes answers yet.</p>'}
+        <p class="pf-int__big">${yesCount}</p>
+        <p class="pf-int__meta">${yesWeek} in the last 7 days · goal ${INTEREST_GOAL} · ${yes.length} left an email</p>
+        <div class="pf-int__bar" role="progressbar" aria-valuemin="0" aria-valuemax="${INTEREST_GOAL}" aria-valuenow="${yesCount}"><i style="width:${goalPct}%"></i></div>
+        ${yes.length ? `<ul class="pf-int__list">${yes.map((x) => `<li><span>${esc(x.email)}</span><time>${esc(fmtDate(x.createdAt))}</time></li>`).join('')}</ul>` : '<p class="pf-int__empty">No emails yet.</p>'}
       </div>
       <div class="pf-int__col pf-int__col--no">
         <p class="pf-int__label">No</p>
         <p class="pf-int__big">${noKnown ? no : '–'}</p>
         <p class="pf-int__meta">${noKnown ? `${noWeek} in the last 7 days · anonymous, no email kept` : 'Not tracking yet'}</p>
-        ${noKnown ? '' : '<p class="pf-int__empty">Publish the latest firestore.rules in the Firebase console to start counting No answers.</p>'}
+        ${noKnown ? '' : '<p class="pf-int__empty">Publish the latest firestore.rules in the Firebase console to start counting answers without an email.</p>'}
       </div>
     </div>
   </section>`;
