@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <script src="i18n.js?v=15"></script>
+  <script src="i18n.js?v=17"></script>
   <title>LA PLAGE · Dressed for golden hour.</title>
   <meta name="description" content="LA PLAGE. Beachwear made by students in Saigon. Few pieces, made well. Drop 001 · Summer.">
   <meta name="theme-color" content="#FFFFFF">
@@ -24,7 +24,8 @@
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,300;0,400;0,500;0,600;1,300&family=Instrument+Serif:ital@0;1&family=Lora:ital,wght@0,400;0,500;1,400&display=swap">
   <link rel="stylesheet" href="styles.css?v=67">
   <link rel="stylesheet" href="portal/portal.css?v=58">
-  <link rel="stylesheet" href="home.css?v=11">
+  <link rel="stylesheet" href="home.css?v=12">
+  <link rel="stylesheet" href="newdrop.css?v=8">
   <link rel="preload" as="image" href="assets/img/campaign/umbrella.webp">
   <script>document.documentElement.classList.replace('no-js','js')</script>
 </head>
@@ -139,6 +140,36 @@
         </h2>
         <a class="link link--underlined hero__cta" href="#top">Enter the collection</a>
       </div>
+    </section>
+
+    <!-- Drop 002: the manta hoodie at dusk -->
+    <section class="nd" aria-labelledby="nd-title" data-nd>
+      <p class="nd__eyebrow">Drop 002 · Dusk and Dune</p>
+      <h2 class="nd__title" id="nd-title">The manta hoodie.</h2>
+        <div class="nd__stage">
+          <figure><img src="assets/img/drop002/manta-red.webp" alt="Manta hoodie in cream with red" loading="lazy"><figcaption>Cream · red</figcaption></figure>
+          <figure class="nd__mid"><img src="assets/img/drop002/manta-navy.webp" alt="Manta hoodie in navy with cream" loading="lazy"><figcaption>Navy · cream</figcaption></figure>
+          <figure><img src="assets/img/drop002/manta-teal.webp" alt="Manta hoodie in cream with teal" loading="lazy"><figcaption>Cream · teal</figcaption></figure>
+        </div>
+      <div class="nd__info">
+        <div>
+          <p class="nd__sub">Pre-orders open 16 February.</p>
+          <p class="nd__price">850.000 ₫ · Pre-order only</p>
+        </div>
+        <div class="nd__count" data-nd-count hidden>
+          <div><b data-nd="d"></b><span>Days</span></div>
+          <div><b data-nd="h"></b><span>Hours</span></div>
+          <div><b data-nd="m"></b><span>Minutes</span></div>
+        </div>
+        <a class="nd__btn" href="interest.html">Would you buy it?</a>
+      </div>
+    </section>
+
+    <!-- Drop 001 pieces that can still be pre-ordered, filled from data/products.json -->
+    <section class="nd-left" aria-labelledby="nd-left-title" data-nd-left hidden>
+      <p class="nd-left__eyebrow">Drop 001 · Summer</p>
+      <h2 class="nd-left__title" id="nd-left-title">Last few from Drop 001</h2>
+      <div class="nd-left__grid" data-nd-grid></div>
     </section>
 
     <!-- Hero: three campaign photos side by side, the line set big across them -->
@@ -369,7 +400,8 @@
 
   <script src="ocean.js?v=46" defer></script>
   <script src="land.js?v=1" defer></script>
-  <script src="home.js?v=10" defer></script>
+  <script src="home.js?v=11" defer></script>
+  <script src="newdrop.js?v=4" defer></script>
   <script src="firebase-config.js?v=64"></script>
   <script type="module" src="portal/site.js?v=69"></script>
 </body>

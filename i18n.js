@@ -103,6 +103,15 @@
 
   /* ---------------- translations ---------------- */
   const T = {
+    'Seconds': 'Giây',
+    '850.000 ₫ · Pre-order only': '850.000 ₫ · Chỉ đặt trước',
+    'The manta hoodie.': 'Áo hoodie manta.',
+    'Pre-orders open 16 February.': 'Mở đặt trước ngày 16/2.',
+    'Would you buy it?': 'Bạn có mua không?',
+    'Days': 'Ngày',
+    'Hours': 'Giờ',
+    'Minutes': 'Phút',
+    'Last few from Drop 001': 'Những chiếc cuối của Drop\u00a0001',
     // header, announcement, footer
     'Skip to content': 'Chuyển đến nội dung',
     'Free shipping in Saigon': 'Freeship Sài Gòn',   // the bar is one line on phones: keep these short

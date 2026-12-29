@@ -658,11 +658,13 @@ html.pdp-lock { overflow: hidden; }
 
 /* ==========================================================================
    Headline type: a tall, narrow, high-contrast serif (Instrument Serif), like the
-   "Something New Is Coming" poster. It has no Vietnamese accents, so home.js writes
-   these headlines without accents in Vietnamese (and "Hue" in English).
+   "Something New Is Coming" poster. It has no Vietnamese accents, so Vietnamese
+   headlines use Lora (below).
    Body text, buttons, menus and labels stay in Be Vietnam Pro.
    ========================================================================== */
 :root { --head: "Instrument Serif", Georgia, "Times New Roman", serif; }
+/* Instrument Serif has no Vietnamese accents, so Vietnamese headlines use Lora */
+:root[lang="vi"] { --head: "Lora", Georgia, serif; }
 .tri__title, .banner__title, .duo__title, .lb__title, .say__text, .ls-story__title, .ls-access__title,
 .shop__title, .pdp__title, .pdp__more-title, .mega__big a, .mega__feature span, .ship__city h3, .run__track span, .home .pf-title, .home .pf-done__title {
   font-family: var(--head); font-weight: 400; letter-spacing: -0.015em;
@@ -713,3 +715,6 @@ html.pdp-lock { overflow: hidden; }
 @media (max-width: 860px) { .tile--soon .tile__soon { font-size: clamp(24px, 7vw, 34px); } }
 .pdp__cta:disabled { opacity: .45; cursor: default; }
 @media (max-width: 1100px) { .hdr__nav a[href="interest.html"] { display: none; } }
+
+/* keep Vietnamese headlines from leaving one word on its own line */
+:root[lang="vi"] :is(.banner__title, .nd-left__title) { text-wrap: balance; }
