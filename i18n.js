@@ -322,7 +322,7 @@
     'Subtotal': 'Tạm tính',
     'Free': 'Miễn phí',
     'Total': 'Tổng cộng',
-    'Any two of Lagon, Corail and Palmier for 925.000 ₫: the price comes off automatically.': 'Chọn 2 quần bất kỳ trong Lagon, Corail và Palmier với giá 925.000 ₫: giá được giảm tự động.',
+    'Any two of Lagon and Corail for 925.000 ₫: the price comes off automatically.': 'Chọn 2 quần bất kỳ trong Lagon và Corail với giá 925.000 ₫: giá được giảm tự động.',
     'Place pre-order': 'Đặt trước ngay',
     'Please add your full name.': 'Vui lòng nhập họ và tên.',
     'Please add a phone number we can reach you on.': 'Vui lòng nhập số điện thoại để chúng tôi liên lạc với bạn.',
@@ -427,7 +427,7 @@
     'Where': 'Khu vực',
     'Every piece is made in a small batch, so pre-orders ship once that batch is finished. We tell you when yours is on its way.': 'Mỗi sản phẩm được làm theo mẻ nhỏ, nên đơn đặt trước sẽ được gửi đi khi mẻ đó hoàn tất. Chúng tôi sẽ báo khi đơn của bạn đang trên đường giao.',
     'Prices': 'Giá',
-    'Lagon, Corail and Palmier shorts: 500.000 ₫ each, or any two for 925.000 ₫ (taken off automatically at checkout).': 'Quần Lagon, Corail và Palmier: 500.000 ₫ mỗi chiếc, hoặc 925.000 ₫ cho 2 chiếc bất kỳ (tự động giảm khi thanh toán).',
+    'Lagon and Corail shorts: 500.000 ₫ each, or any two for 925.000 ₫ (taken off automatically at checkout).': 'Quần Lagon và Corail: 500.000 ₫ mỗi chiếc, hoặc 925.000 ₫ cho 2 chiếc bất kỳ (tự động giảm khi thanh toán).',
     'Marée Short: 600.000 ₫.': 'Quần Marée: 600.000 ₫.',
     "10% of our profit goes to Sài Gòn Xanh, who clean up Vietnam's beaches.": '10% lợi nhuận của chúng tôi được dành cho Sài Gòn Xanh, nhóm dọn sạch các bãi biển Việt Nam.',
     'Returns and exchanges': 'Đổi trả',
@@ -576,6 +576,7 @@
     'Pre-orders are open.': 'Đã mở đặt trước.',
     'New': 'Mới',
     'Coming soon': 'Sắp ra mắt',
+    'Shirts': 'Áo sơ mi',
     'Days by the sea.': 'Những ngày bên biển.',
     'An orange and white striped beach umbrella over two sun loungers with orange towels, facing the sea': 'Chiếc dù biển sọc cam trắng che hai ghế tắm nắng phủ khăn cam, hướng ra biển',
     'Someone in striped swim shorts carrying a big blue and cream swim ring along the beach': 'Một người mặc quần bơi sọc ôm chiếc phao tròn lớn màu xanh và kem đi dọc bãi biển',
@@ -598,7 +599,7 @@
     'Vietnam': 'Việt Nam',
     'Production': 'Sản xuất',
     'Next batch': 'Đợt tiếp theo',
-    'Any two of Lagon, Corail and Palmier for 925.000 ₫': 'Chọn 2 quần bất kỳ trong Lagon, Corail và Palmier với giá 925.000 ₫',
+    'Any two of Lagon and Corail for 925.000 ₫': 'Chọn 2 quần bất kỳ trong Lagon và Corail với giá 925.000 ₫',
   };
 
   // sentences with links, emphasis or bold inside (tags in the same order as on the page)
@@ -681,7 +682,7 @@
     [/^(\d+) colours$/, (m) => `${m[1]} màu`],
     [/^(\d+) pieces$/, (m) => `${m[1]} mẫu`],
     [/^(\d+)% of the print$/, (m) => `${m[1]}% họa tiết`],
-    [/^Two for (.+): mix any two of Lagon, Corail and Palmier\.$/, (m) => `Mua 2 chỉ ${m[1]}: chọn 2 quần bất kỳ trong Lagon, Corail và Palmier.`],
+    [/^Two for (.+): mix any two of Lagon and Corail\.$/, (m) => `Mua 2 chỉ ${m[1]}: chọn 2 quần bất kỳ trong Lagon và Corail.`],
     [/^Two for (.+)$/, (m) => `Mua 2 giá ${m[1]}`],
     [/^(.+), (.+), (.+)\. View details$/, (m) => `${m[1]}, ${m[2].replace(/ or /g, ' hoặc ')}, ${m[3]}. Xem chi tiết`],
     [/^(Casual Shorts|Beach Shorts|Shoreline|Soleil|Marée|Drop 001), (.+)$/, (m) => `${tr(m[1]) || m[1]}, ${tr(m[2]) || m[2]}`],

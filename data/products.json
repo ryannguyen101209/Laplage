@@ -279,7 +279,8 @@
       ],
       "collection": "sea",
       "category": "maree",
-      "cutout": "assets/img/products/cutouts/shorts-maree-clean.webp?v=4"
+      "cutout": "assets/img/products/cutouts/shorts-maree-clean.webp?v=4",
+      "hidden": true
     },
     {
       "hidden": true,
@@ -378,7 +379,8 @@
       ],
       "collection": "sand",
       "category": "lagon",
-      "cutout": "assets/img/products/cutouts/shorts-palmier-patch.webp?v=5"
+      "cutout": "assets/img/products/cutouts/shorts-palmier-patch.webp?v=5",
+      "hidden": true
     },
     {
       "id": "esprit-cotier-tee",
@@ -526,9 +528,8 @@
     "price": 925000,
     "eligible": [
       "lagon-short",
-      "corail-patch-short",
-      "palmier-short"
+      "corail-patch-short"
     ],
-    "label": "Any two of Lagon, Corail and Palmier for 925.000 ₫"
+    "label": "Any two of Lagon and Corail for 925.000 ₫"
   }
 }

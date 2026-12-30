@@ -291,7 +291,7 @@
     const list = visible();
     grid.innerHTML = list.length
       ? list.map((p, i) => card(p, i)).join('')
-      : `<li class="grid__state">${esc(T('No pieces match your search.'))}</li>`;
+      : `<li class="grid__state">${esc(T(filter === 'tees' ? 'Coming soon' : 'No pieces match your search.'))}</li>`;
     $$('[data-rv]', grid).forEach(watch);
     $('[data-shop-name]').textContent = T(NAMES[filter] || 'View all');
     $('[data-shop-count]').textContent = String(list.length);
@@ -480,8 +480,10 @@
     products = (d.products || []).filter((p) => !p.hidden);
     (d.categories || []).forEach((c) => { lines[c.key] = c; });
     render();
+    // the menu lists kinds of clothing; what cannot be ordered yet says "Coming soon"
     const mp = $('[data-mega-pieces]');
-    if (mp) mp.innerHTML = products.map((p) => `<li><a href="shop.html#product/${esc(p.handle)}">${esc(p.title)}</a></li>`).join('');
+    const soon = (name) => `<li><a href="index.html#news">${esc(T(name))} <small class="mega__soon">${esc(T('Coming soon'))}</small></a></li>`;
+    if (mp) mp.innerHTML = `${soon('T-shirts')}${soon('Shirts')}${soon('Hoodies')}<li><a href="shop.html?type=shorts" data-filter-link="shorts">${esc(T('Shorts'))}</a></li>`;
     route(false);
     sizeLook(); onScroll();
   }).catch(() => { if (grid) grid.innerHTML = `<li class="grid__state">${esc(T('The pieces could not be loaded. Please refresh and try again.'))}</li>`; });
