@@ -15,6 +15,11 @@ const qrUrl = (total, note) => `https://vietqr.app/img?${new URLSearchParams({ a
 const row = (label, value, copy) => `
   <div class="pay-row"><dt>${esc(label)}</dt><dd><span>${esc(value)}</span>${copy ? `<button type="button" class="pay-copy" data-copy="${esc(copy)}">Copy</button>` : ''}</dd></div>`;
 
+// An unpaid hoodie order is not listed in the admin panel until the money is in, unless it is being paid in cash.
+// Orders an admin adds by hand are always listed.
+export const countsAsOrder = (o) => o.paid === true || o.payment === 'cash' || o.manual === true
+  || !(o.items || []).some((it) => /hoodie/i.test(`${it.productId} ${it.title}`));
+
 export function payPanel(method, { total, id, name }) {
   const code = orderCode(id);
   const note = transferNote(id, name);

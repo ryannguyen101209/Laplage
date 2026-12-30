@@ -3,7 +3,7 @@
 import {
   isConfigured, auth, db, isAdminUser, fmtVND, onAuthStateChanged, collection, onSnapshot,
 } from './firebase.js';
-import { orderCode } from './pay.js';
+import { orderCode, countsAsOrder } from './pay.js';
 
 const $ = (id) => document.getElementById(id);
 const gate = $('gate'), app = $('app');
@@ -211,11 +211,11 @@ function start() {
     const added = [], nowPaid = [];
     snap.docChanges().forEach((ch) => {
       const o = { id: ch.doc.id, ...ch.doc.data() };
-      if (ch.type === 'removed') { orders.delete(o.id); return; }
+      if (ch.type === 'removed' || !countsAsOrder(o)) { orders.delete(o.id); return; }
       const old = orders.get(o.id); if (old && old._xy) o._xy = old._xy;
       orders.set(o.id, o);
-      if (ch.type === 'added' && !firstSnap) added.push(o);
-      if (!firstSnap && o.paid === true && live(o) && (ch.type === 'added' || (old && old.paid !== true))) nowPaid.push(o);
+      if (!old && !firstSnap) added.push(o);
+      if (!firstSnap && o.paid === true && live(o) && (!old || old.paid !== true)) nowPaid.push(o);
     });
     added.forEach((o) => { fresh.add(o.id); setTimeout(() => { fresh.delete(o.id); render(); }, 15000); });
     render();

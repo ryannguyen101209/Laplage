@@ -420,6 +420,39 @@
       "category": "lagon",
       "cutout": "assets/img/products/cutouts/tee-esprit-cotier-front.webp",
       "cutoutBack": "assets/img/products/cutouts/tee-esprit-cotier-back.webp"
+    },
+    {
+      "id": "test-item",
+      "handle": "test-item",
+      "title": "Test item",
+      "price": 2000,
+      "compareAtPrice": null,
+      "color": {
+        "name": "Pink Floral",
+        "hex": "#EE6FA5"
+      },
+      "image": {
+        "src": "assets/img/products/shorts-pink-floral.jpg",
+        "alt": "Corail Short with a pink and coral tropical floral print and an embroidered LA PLAGE palm",
+        "width": 1200,
+        "height": 1500
+      },
+      "available": true,
+      "hidden": false,
+      "tags": [
+        "short",
+        "drop-001"
+      ],
+      "description": "For testing payments only. Please do not order.",
+      "sizes": [
+        "S",
+        "M",
+        "L",
+        "XL"
+      ],
+      "collection": "sand",
+      "category": "riva",
+      "cutout": "assets/img/products/cutouts/shorts-pink-floral.webp"
     }
   ],
   "sizeGuide": {

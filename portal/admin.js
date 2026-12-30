@@ -5,7 +5,7 @@ import {
   onAuthStateChanged, signOut, doc, updateDoc, deleteDoc, addDoc, collection, getDocs, serverTimestamp,
 } from './firebase.js';
 import { unsubscribeLink } from './mailing.js';
-import { orderCode, transferNote } from './pay.js';
+import { orderCode, transferNote, countsAsOrder } from './pay.js';
 import { sendStatusEmail, sendPaidEmail, sendTestEmail } from './emails.js';
 import { watchMessages, drawMessages, unreadCount, pendingQuestions, openThread } from './admin-messages.js';
 import { renderAuthForm } from './auth-form.js';
@@ -50,7 +50,7 @@ async function load(user) {
     const [u, o, sb, nb, p] = await Promise.all([getDocs(collection(db, 'users')), getDocs(collection(db, 'orders')), getDocs(collection(db, 'subscribers')).catch(() => null), getDocs(collection(db, 'interest')).catch(() => null), loadProducts({ includeHidden: true }).catch(() => [])]);
     products = p;
     users = u.docs.map((d) => ({ id: d.id, ...d.data() }));
-    orders = o.docs.map((d) => ({ id: d.id, ...d.data() }));
+    orders = o.docs.map((d) => ({ id: d.id, ...d.data() })).filter(countsAsOrder);
     noAnswers = nb ? nb.docs.map((d) => ({ id: d.id, ...d.data() })) : null;   // null until the interest rules are published
     subs = sb ? sb.docs.map((d) => ({ id: d.id, ...d.data() })) : [];   // empty until the new firestore.rules are published
   } catch (e) {
