@@ -7,7 +7,10 @@ const PAY = (window.LAPLAGE_CONFIG || {}).PAYMENT || {};
 export const orderCode = (id) => `LP-${String(id || '').replace(/[^A-Za-z0-9]/g, '').slice(0, 6).toUpperCase()}`;
 // bank transfer notes cannot hold accents, so the name is written in plain capitals
 const plain = (n) => String(n || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/đ/gi, 'd').replace(/[^A-Za-z ]/g, '').replace(/\s+/g, ' ').trim().toUpperCase();
-export const transferNote = (id, name) => `${orderCode(id)} ${plain(name)}`.trim();
+// VietinBank only tells SePay about a transfer whose note starts with SEVQR; 50 characters is the most we put in a note
+export const transferNote = (id, name) => `SEVQR ${orderCode(id)} ${plain(name)}`.slice(0, 50).trim();
+// a QR made for this order: the amount and note are already filled in when the customer scans it
+const qrUrl = (total, note) => `https://vietqr.app/img?${new URLSearchParams({ acc: PAY.ACCOUNT_NO, bank: 'VietinBank', amount: String(Number(total) || 0), des: note })}`;
 
 const row = (label, value, copy) => `
   <div class="pay-row"><dt>${esc(label)}</dt><dd><span>${esc(value)}</span>${copy ? `<button type="button" class="pay-copy" data-copy="${esc(copy)}">Copy</button>` : ''}</dd></div>`;
@@ -22,9 +25,9 @@ export function payPanel(method, { total, id, name }) {
   }
   const hasBank = PAY.ACCOUNT_NO;
   return `<section class="pay"><h3 class="pay__title">${method === 'qr' ? 'Scan to pay' : 'Bank transfer'}</h3>
-    <p class="pay__lead">Send <b>${esc(fmtVND(total))}</b> and write this exactly in the transfer note: <b>${esc(note)}</b> (your order number, then your name). It lets us match your payment.</p>
+    <p class="pay__lead">Send <b>${esc(fmtVND(total))}</b> and write this exactly in the transfer note: <b>${esc(note)}</b> (the QR code fills it in for you). It lets us match your payment.</p>
     <div class="pay__grid">
-      ${PAY.QR_IMAGE ? `<figure class="pay__qr"><img src="${esc(PAY.QR_IMAGE)}" alt="Payment QR code for LA PLAGE" width="220" height="220"><figcaption>Scan with any banking app</figcaption></figure>` : ''}
+      ${hasBank ? `<figure class="pay__qr"><img src="${esc(qrUrl(total, note))}" alt="Payment QR code for LA PLAGE" width="220" height="220"><figcaption>Scan with any banking app</figcaption></figure>` : ''}
       ${hasBank ? `<dl class="pay-rows">
         ${row('Bank', PAY.BANK_NAME || '')}
         ${row('Account name', PAY.ACCOUNT_NAME || '')}

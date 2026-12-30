@@ -98,7 +98,7 @@ module.exports = async function handler(req, res) {
       const plainName = String(o.customerName || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/đ/gi, 'd').replace(/[^A-Za-z ]/g, '').replace(/\s+/g, ' ').trim().toUpperCase();
       const howToPay = o.payment === 'cash'
         ? 'HOW TO PAY\nPay in cash, in person. We will contact you to arrange where and when to meet.'
-        : `HOW TO PAY\nBank: VietinBank - CN Tan Binh - PGD Bau Cat\nAccount name: NGUYEN MINH HY\nAccount number: 105600101209\nAmount: ${vnd(o.total)}\nTransfer note: ${code} ${plainName}\n(You can also scan the QR code on your account page.)`;
+        : `HOW TO PAY\nBank: VietinBank - CN Tan Binh - PGD Bau Cat\nAccount name: NGUYEN MINH HY\nAccount number: 105600101209\nAmount: ${vnd(o.total)}\nTransfer note: ${`SEVQR ${code} ${plainName}`.slice(0, 50).trim()}\n(You can also scan the QR code on your account page.)`;
       const sums = `Payment: ${pay}\nSubtotal: ${vnd(o.subtotal)}${o.discount ? `\nTwo-piece price: -${vnd(o.discount)}` : ''}\nShipping: ${o.shippingFee ? vnd(o.shippingFee) : 'Free'}\nTotal: ${vnd(o.total)}`;
       await Promise.all([
         mail({ to: admins(), replyTo: o.gmail, subject: `New pre-order from ${o.customerName} · ${vnd(o.total)}`, link: `${base}/admin.html#orders`, linkLabel: 'Open admin',

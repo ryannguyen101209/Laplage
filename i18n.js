@@ -696,8 +696,8 @@
   const HP = [
     [/^Hello, <em>(.+)<\/em>$/, (m) => `Xin chào, <em>${m[1] === 'there.' ? 'bạn.' : m[1]}</em>`],
     [/^We could not load your account\. (.*) <button>Try again<\/button>$/, (m) => `Không tải được tài khoản của bạn. ${tr(m[1]) || m[1]} <button>Thử lại</button>`],
-    [/^Send <b>(.+?)<\/b> and write this exactly in the transfer note: <b>(.+?)<\/b> \(your order number, then your name\)\. It lets us match your payment\.$/,
-      (m) => `Chuyển <b>${m[1]}</b> và ghi chính xác nội dung chuyển khoản: <b>${m[2]}</b> (mã đơn hàng, sau đó là tên của bạn). Nhờ vậy chúng tôi có thể đối chiếu thanh toán của bạn.`],
+    [/^Send <b>(.+?)<\/b> and write this exactly in the transfer note: <b>(.+?)<\/b> \(the QR code fills it in for you\)\. It lets us match your payment\.$/,
+      (m) => `Chuyển <b>${m[1]}</b> và ghi chính xác nội dung chuyển khoản: <b>${m[2]}</b> (mã QR đã điền sẵn cho bạn). Nhờ vậy chúng tôi có thể đối chiếu thanh toán của bạn.`],
     [/^<strong>(.+?)<\/strong> is on our list for pre-order news and new drops\. Unsubscribe and we will not email you again\.$/,
       (m) => `<strong>${m[1]}</strong> đang nằm trong danh sách nhận tin đặt trước và các drop mới. Hủy đăng ký và chúng tôi sẽ không gửi email cho bạn nữa.`],
     [/^<strong>(.+?)<\/strong> will not receive marketing emails from LA PLAGE\. Changed your mind\? You can rejoin below\.$/,
