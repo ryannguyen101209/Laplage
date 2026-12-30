@@ -57,6 +57,12 @@
             <span class="cg-index__kind">${g.kind}</span>
           </a></li>`).join('')}</ul>
       </section>
+      ${(guide.hoodies || []).length ? `<section class="cg-hoodies" id="hoodies" aria-labelledby="cg-hoodies">
+        <h2 class="cg-print__name" id="cg-hoodies">The manta hoodie</h2>
+        <p class="cg-print__kind">Drop 002</p>
+        <ul class="cg-hoodies__list">${guide.hoodies.map((h) => `
+          <li><img src="${h.image}" alt="The manta hoodie, ${h.name}" loading="lazy"><h3 class="cg-h">${h.name}</h3>${chips(h.colours)}</li>`).join('')}</ul>
+      </section>` : ''}
       ${guide.prints.map((g, n) => section(g, n, products)).join('')}
       <section class="cg-brand" id="brand" aria-labelledby="cg-brand">
         <h2 class="cg-print__name" id="cg-brand">Brand colours</h2>

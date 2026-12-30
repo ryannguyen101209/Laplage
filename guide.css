@@ -75,3 +75,8 @@ body.guide { background: var(--white); color: var(--ink); }
   .cg-patch { grid-template-columns: 1fr; }
   .cg-patch img { max-width: 220px; }
 }
+
+.cg-hoodies { padding: clamp(48px, 8vh, 96px) var(--pad, 24px); text-align: center; }
+.cg-hoodies__list { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 28px; max-width: 1100px; margin: 32px auto 0; padding: 0; list-style: none; }
+.cg-hoodies__list img { width: 100%; height: auto; }
+.cg-hoodies .cg-chips { justify-content: center; text-align: left; }

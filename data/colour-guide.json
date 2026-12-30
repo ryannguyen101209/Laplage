@@ -112,7 +112,8 @@
           "role": "LA PLAGE text",
           "hex": "#4F5128"
         }
-      ]
+      ],
+      "hidden": true
     },
     {
       "key": "riva",
@@ -309,7 +310,8 @@
           "role": "LA PLAGE text",
           "hex": "#111111"
         }
-      ]
+      ],
+      "hidden": true
     },
     {
       "hidden": true,
@@ -390,5 +392,49 @@
       }
     ],
     "note": "Headlines and wordmark: Lora, tracked capitals. Italic titles: Playfair Display."
-  }
+  },
+  "hoodies": [
+    {
+      "name": "Cream · red",
+      "image": "assets/img/drop002/manta-red.webp",
+      "colours": [
+        {
+          "role": "Hoodie",
+          "hex": "#E9DCCA"
+        },
+        {
+          "role": "Print",
+          "hex": "#D32B43"
+        }
+      ]
+    },
+    {
+      "name": "Navy · cream",
+      "image": "assets/img/drop002/manta-navy.webp",
+      "colours": [
+        {
+          "role": "Hoodie",
+          "hex": "#25314C"
+        },
+        {
+          "role": "Print",
+          "hex": "#F3EBDB"
+        }
+      ]
+    },
+    {
+      "name": "Cream · teal",
+      "image": "assets/img/drop002/manta-teal.webp",
+      "colours": [
+        {
+          "role": "Hoodie",
+          "hex": "#EADCCD"
+        },
+        {
+          "role": "Print",
+          "hex": "#03646A"
+        }
+      ]
+    }
+  ]
 }
