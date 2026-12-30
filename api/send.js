@@ -190,3 +190,5 @@ module.exports = async function handler(req, res) {
     return res.status(500).json({ error: 'Could not send', ...(adminType ? { detail: String((e && e.message) || e).replace(/pass(word)?[^ ]*/gi, '***').slice(0, 220) } : {}) });
   }
 }
+
+module.exports.mail = mail; // api/sepay.js sends the "payment received" email with it

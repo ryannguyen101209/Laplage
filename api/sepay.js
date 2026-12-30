@@ -2,6 +2,7 @@
    Vercel env vars: SEPAY_API_KEY (same value as in SePay's webhook settings),
    FIREBASE_SERVICE_ACCOUNT (the whole service account JSON). */
 const crypto = require('crypto');
+const { mail } = require('./send.js');
 const { initializeApp, getApps, cert } = require('firebase-admin/app');
 const { getFirestore, FieldValue } = require('firebase-admin/firestore');
 
@@ -16,6 +17,14 @@ const same = (a, b) => {
   return x.length === y.length && crypto.timingSafeEqual(x, y);
 };
 const codeOf = (id) => String(id).replace(/[^A-Za-z0-9]/g, '').slice(0, 6).toUpperCase();
+
+// the order is already saved as paid, so a failed email is only logged
+const thank = async (o, code) => {
+  try {
+    await mail({ to: o.gmail, subject: `Payment received · ${code}`, link: `${process.env.SITE_URL || 'https://www.laplage.store'}/account.html`, linkLabel: 'View your order',
+      text: `Hello ${String(o.customerName || '').trim() || 'there'},\n\nWe have received your payment for order ${code}. Thank you so much!\n\nYour order is now in process, and we are getting started on it.` });
+  } catch (e) { console.error('sepay email', e); }
+};
 
 module.exports = async (req, res) => {
   if (req.method !== 'POST') return res.status(405).json({ success: false });
@@ -36,13 +45,16 @@ module.exports = async (req, res) => {
     const found = snap.docs.filter((d) => codeOf(d.id) === code.toUpperCase());
     if (found.length !== 1) return done(`${found.length} waiting orders for LP-${code}: check by hand`);
     const ref = found[0].ref;
+    let paidOrder = null;
     const result = await store.runTransaction(async (tx) => {
       const o = (await tx.get(ref)).data();
       if (!o || o.paid === true || o.status !== 'awaiting payment') return 'already handled';
       if (!(Number(t.transferAmount) >= o.total)) return `LP-${code} underpaid (${t.transferAmount} of ${o.total}): check by hand`;
       tx.update(ref, { paid: true, paidAt: FieldValue.serverTimestamp(), status: 'in process', updatedAt: FieldValue.serverTimestamp() });
+      paidOrder = o;
       return `LP-${code} marked paid`;
     });
+    if (paidOrder && paidOrder.gmail) await thank(paidOrder, `LP-${code.toUpperCase()}`);
     return done(result);
   } catch (e) {
     console.error('sepay', e);

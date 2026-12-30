@@ -346,6 +346,8 @@
     'Transfer note': 'Nội dung chuyển khoản',
     'Payment QR code for LA PLAGE': 'Mã QR thanh toán cho LA PLAGE',
     'Scan with any banking app': 'Quét bằng bất kỳ ứng dụng ngân hàng nào',
+    'Payment received': 'Đã nhận thanh toán',
+    'Thank you! Your order is now in process.': 'Cảm ơn bạn! Đơn hàng của bạn đang được xử lý.',
     'We will send you the bank details shortly.': 'Chúng tôi sẽ sớm gửi thông tin chuyển khoản cho bạn.',
     'We start on your order as soon as your payment arrives. Its status updates in your account.': 'Chúng tôi bắt đầu làm đơn của bạn ngay khi nhận được thanh toán. Trạng thái đơn được cập nhật trong tài khoản của bạn.',
 
