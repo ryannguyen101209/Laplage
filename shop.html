@@ -24,7 +24,7 @@
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,300;0,400;0,500;0,600;1,300&family=Instrument+Serif:ital@0;1&family=Lora:wght@400&display=swap">
   <link rel="stylesheet" href="styles.css?v=67">
   <link rel="stylesheet" href="portal/portal.css?v=58">
-  <link rel="stylesheet" href="home.css?v=16">
+  <link rel="stylesheet" href="home.css?v=17">
   <script>document.documentElement.classList.replace('no-js','js')</script>
 </head>
 <body class="home page-shop">
@@ -133,11 +133,12 @@
     <!-- The shop: the whole drop, like a collection page -->
     <section class="shop shop--page" id="shop" aria-labelledby="shop-title">
       <div class="shop__head">
-        <h2 class="shop__title" id="shop-title">Drop 001 <span class="shop__sep">|</span> <span data-shop-name>View all</span><sup data-shop-count></sup></h2>
+        <h2 class="shop__title" id="shop-title"><span data-shop-drop>Drop 001</span> <span class="shop__sep">|</span> <span data-shop-name>View all</span><sup data-shop-count></sup></h2>
       </div>
       <div class="shop__bar">
         <div class="fchips" role="group" aria-label="Filter the drop">
           <button type="button" class="fchip" data-filter="all" aria-pressed="true">All pieces</button>
+          <button type="button" class="fchip" data-filter="hoodies" aria-pressed="false">Hoodies</button>
           <button type="button" class="fchip" data-filter="shorts" aria-pressed="false">Shorts</button>
           <button type="button" class="fchip" data-filter="tees" aria-pressed="false">T-shirts</button>
         </div>
@@ -252,7 +253,7 @@
     </div>
   </div>
 
-  <script src="home.js?v=12" defer></script>
+  <script src="home.js?v=13" defer></script>
   <script src="firebase-config.js?v=64"></script>
   <script type="module" src="portal/site.js?v=69"></script>
 </body>

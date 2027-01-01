@@ -192,7 +192,7 @@
   const pdp = $('[data-pdp]');
   const params = new URLSearchParams(location.search);
   // lines (category in products.json), the two-piece offer, and garment types (from the tags: short, tee)
-  const LINES = ['lagon', 'maree', 'bundle', 'shorts', 'tees'];
+  const LINES = ['lagon', 'maree', 'bundle', 'hoodies', 'shorts', 'tees'];
   const TYPE_TAG = { shorts: 'short', tees: 'tee' };
   if (!isShop && /^#product\//.test(location.hash)) location.replace(`shop.html${location.hash}`);   // old home-page product links
 
@@ -285,16 +285,34 @@
         </a>
       </li>`;
   };
-  const NAMES = { all: 'View all', lagon: 'Shoreline', maree: 'Marée', bundle: 'Two for 925.000 ₫', shorts: 'Shorts', tees: 'T-shirts' };
+  const NAMES = { all: 'View all', lagon: 'Shoreline', maree: 'Marée', bundle: 'Two for 925.000 ₫', hoodies: 'Hoodies', shorts: 'Shorts', tees: 'T-shirts' };
+  // hoodies cannot be ordered yet, so each card leads to the Drop 002 page
+  const HOODIES = [['red', 'Cream · red'], ['navy', 'Navy · cream'], ['teal', 'Cream · teal']];
+  const hoodieCard = ([key, name]) => `
+      <li class="pcard">
+        <div class="pcard__frame">
+          <a class="pcard__media pcard__media--hoodie" href="interest.html" aria-label="${esc(T('The manta hoodie'))}, ${esc(T(name))}">
+            <span class="pcard__badge">${esc(T('Pre-order only'))}</span>
+            <img src="assets/img/drop002/manta-${key}.webp" alt="${esc(T('The manta hoodie'))}, ${esc(T(name))}" loading="lazy" decoding="async">
+          </a>
+        </div>
+        <a class="pcard__meta" href="interest.html" tabindex="-1" aria-hidden="true">
+          <span class="pcard__name">${esc(T('The manta hoodie'))} <span class="pcard__line">· ${esc(T(name))}</span></span>
+          <span class="pcard__price">${esc(vnd.format(850000))}</span>
+        </a>
+      </li>`;
+
   function render() {
     if (!data || !isShop) return;
     const list = visible();
-    grid.innerHTML = list.length
+    const hoods = filter === 'hoodies' && (!query || 'manta hoodie'.includes(query));
+    grid.innerHTML = hoods ? HOODIES.map(hoodieCard).join('') : list.length
       ? list.map((p, i) => card(p, i)).join('')
       : `<li class="grid__state">${esc(T(filter === 'tees' ? 'Coming soon' : 'No pieces match your search.'))}</li>`;
     $$('[data-rv]', grid).forEach(watch);
     $('[data-shop-name]').textContent = T(NAMES[filter] || 'View all');
-    $('[data-shop-count]').textContent = String(list.length);
+    $('[data-shop-drop]').textContent = hoods ? 'Drop 002' : 'Drop 001';
+    $('[data-shop-count]').textContent = String(hoods ? HOODIES.length : list.length);
     const note = $('[data-bundle-note]');
     note.hidden = filter !== 'bundle' || !data.bundle;
     if (!note.hidden) note.textContent = data.bundle.label;
@@ -483,7 +501,7 @@
     // the menu lists kinds of clothing; what cannot be ordered yet says "Coming soon"
     const mp = $('[data-mega-pieces]');
     const soon = (name) => `<li><a href="index.html#news">${esc(T(name))} <small class="mega__soon">${esc(T('Coming soon'))}</small></a></li>`;
-    if (mp) mp.innerHTML = `${soon('T-shirts')}${soon('Shirts')}${soon('Hoodies')}<li><a href="shop.html?type=shorts" data-filter-link="shorts">${esc(T('Shorts'))}</a></li>`;
+    if (mp) mp.innerHTML = `${soon('T-shirts')}${soon('Shirts')}<li><a href="shop.html?type=hoodies" data-filter-link="hoodies">${esc(T('Hoodies'))}</a></li><li><a href="shop.html?type=shorts" data-filter-link="shorts">${esc(T('Shorts'))}</a></li>`;
     route(false);
     sizeLook(); onScroll();
   }).catch(() => { if (grid) grid.innerHTML = `<li class="grid__state">${esc(T('The pieces could not be loaded. Please refresh and try again.'))}</li>`; });
