@@ -3,7 +3,7 @@
 .nd__eyebrow, .nd-left__eyebrow { margin:0; padding:clamp(40px,5vw,72px) var(--pad) 8px; font-size:12px; font-weight:500; color:var(--np-ink-soft); }
 .nd__title, .nd-left__title { margin:0; padding:0 var(--pad) clamp(28px,3.5vw,48px); font-family:var(--head); font-weight:400; font-size:clamp(52px,7.4vw,118px); line-height:.95; letter-spacing:-.01em; text-wrap:balance; }
 
-.nd__stage { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:1px; }
+.nd__stage { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:1px; }
 .nd__stage figure { position:relative; margin:0; overflow:hidden; background:var(--np-card); }
 .nd__stage img { display:block; width:100%; height:clamp(220px,74vh,760px); object-fit:contain; padding:6% 5% 12%; box-sizing:border-box; translate:0 var(--y,0px); }
 .nd__stage figcaption { position:absolute; left:clamp(8px,1.2vw,16px); bottom:clamp(8px,1.2vw,16px); padding:5px 12px; border-radius:999px; background:#fff; font-size:12px; font-weight:500; }
@@ -36,6 +36,7 @@
 .rv--unveil:not(.is-in) span { opacity:0; }
 
 @media (max-width:700px) {
+  .nd__stage { grid-template-columns:repeat(2,minmax(0,1fr)); }
   .nd__stage img { height:clamp(200px,34vh,320px); padding:8% 3% 26%; }
   .nd__stage figcaption { left:4px; right:4px; bottom:8px; padding:4px 4px; font-size:10px; text-align:center; }
   .nd__info { flex-direction:column; align-items:stretch; text-align:center; gap:16px; }

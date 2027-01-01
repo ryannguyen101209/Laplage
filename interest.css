@@ -48,3 +48,9 @@
   .int__facts { grid-template-columns: 1fr 1fr; }
 }
 @media (prefers-reduced-motion: reduce) { .int__done, .int__form { animation: none; } .int__choice, .int__go, .int__hood img { transition: none; } }
+
+/* four colours no longer fit side by side on a phone */
+@media (max-width: 640px) {
+  .int__stage { flex-wrap: wrap; row-gap: 18px; }
+  .int__stage .int__hood { flex: 0 0 50%; margin: 0; transform: none; }
+}

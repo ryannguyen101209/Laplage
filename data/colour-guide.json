@@ -435,6 +435,20 @@
           "hex": "#03646A"
         }
       ]
+    },
+    {
+      "name": "Tonal beige",
+      "image": "assets/img/drop002/manta-beige.webp",
+      "colours": [
+        {
+          "role": "Hoodie",
+          "hex": "#EADCCD"
+        },
+        {
+          "role": "Print",
+          "hex": "#C2A77E"
+        }
+      ]
     }
   ]
 }

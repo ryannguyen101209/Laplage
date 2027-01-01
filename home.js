@@ -287,7 +287,7 @@
   };
   const NAMES = { all: 'View all', lagon: 'Shoreline', maree: 'Marée', bundle: 'Two for 925.000 ₫', hoodies: 'Hoodies', shorts: 'Shorts', tees: 'T-shirts' };
   // hoodies cannot be ordered yet, so each card leads to the Drop 002 page
-  const HOODIES = [['red', 'Cream · red'], ['navy', 'Navy · cream'], ['teal', 'Cream · teal']];
+  const HOODIES = [['red', 'Cream · red'], ['navy', 'Navy · cream'], ['teal', 'Cream · teal'], ['beige', 'Tonal beige']];
   const hoodieCard = ([key, name]) => `
       <li class="pcard">
         <div class="pcard__frame">
